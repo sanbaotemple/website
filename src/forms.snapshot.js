@@ -13,6 +13,10 @@ export const RELATION_GROUPS = [
   ['其他', ['朋友', '累劫', '地基主', '地基主(等眾)', '十方(敬薦)', '十方(薦)']]
 ];
 export const RELATIONS = RELATION_GROUPS.flatMap(([, list]) => list);
+// 這些稱謂的牌位名稱固定，選了就自動帶入
+export const AUTO_NAMES = { '累劫': '累劫冤親債主', '十方(敬薦)': '十方法界一切眾生', '十方(薦)': '十方法界一切眾生' };
+// 地基主：姓名欄改填地址
+export const ADDRESS_RELATIONS = ['地基主', '地基主(等眾)'];
 
 const ANCESTOR = '祖先';
 export const ELDERS = RELATION_GROUPS[1][1];

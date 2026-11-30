@@ -5,14 +5,14 @@ import { pathToFileURL } from 'node:url';
 
 const ROOT = new URL('../', import.meta.url);
 const out = p => new URL('dist/' + p, ROOT);
-const { content, FORM_URL } = await import(new URL('src/content.mjs', ROOT));
+const { content, FORM_URL, FORM_ORIGIN } = await import(new URL('src/content.mjs', ROOT));
 
 // Event dates come from the registration site so they never drift apart.
 // Falls back to the vendored snapshot when offline.
 async function loadEvents() {
   const snap = new URL('src/forms.snapshot.js', ROOT);
   try {
-    const r = await fetch(FORM_URL + '/forms.js', { signal: AbortSignal.timeout(8000) });
+    const r = await fetch(FORM_ORIGIN + '/forms.js', { signal: AbortSignal.timeout(8000) });
     if (r.ok) await writeFile(snap, await r.text());
   } catch { /* offline: use snapshot */ }
   return import(pathToFileURL(snap.pathname).href + '?t=' + Date.now());
