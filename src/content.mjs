@@ -121,12 +121,12 @@ const quotes = {
 
 const history = {
   // 依寺方確認文本，逐字照錄
-  zh: ["1987年佛光山三寶寺落腳舊金山5499 California Street，在星雲大師的指導下，依門法師覓得1750 Van Ness Avenue (現三寶寺位址)，經依勤法師與信眾的集體創作，終於1991年元旦佛光書局落成，同年3月27日，新任住持依照法師代大眾向大師請法，為三寶寺大殿紅柱題字：「佛光法水常住三寶寺，功德平安永在信徒家。」", "三十多年來，除寺院一般共修與年度法會外，三寶寺駐錫法師與國際佛光會舊金山協會陸續舉辦其他各項弘法活動，如：佛學講座、家庭普照、禪修班、中英文佛學研討班、灣區各地讀書會、佛光書局、冬令救濟、義診、慰問老人院、臨終關懷，以達淨化人心的宗教功能。多年努力下，信眾需求增加，建築空間幾次調整仍不敷使用，故在佛光山開山星雲大師的指導下，特派如揚法師開始重建計畫；如揚法師為佛光山北加州總住持，統籌管理三寶寺、佛光寺、佛立門文教中心、菩提寺，在北加州實踐星雲大師人間佛教弘法。", "三寶寺興建經過2年的努力，終於在2021年9月9日將進行三寶寺重建公聽會。3月14日舊金山市府廳出席「舊金山土地使用性質公聽會 」通過。2024年11月舉行「上梁典禮」典禮。2025年3月大殿大佛定位，並舉辦一場新三寶寺興建座談會。今三寶寺即將完工，年底將回1750 Van Ness Ave, San Francisco, CA 94109繼續人間佛教的弘法。"],
+  zh: ["1987年佛光山三寶寺落腳舊金山5499 California Street，在星雲大師的指導下，依門法師覓得1750 Van Ness Avenue (現三寶寺位址)，經依勤法師與信眾的集體創作，終於1991年元旦佛光書局落成，同年3月27日，新任住持依照法師代大眾向大師請法，為三寶寺大殿紅柱題字：「佛光法水常住三寶寺，功德平安永在信徒家。」", "三十多年來，除寺院一般共修與年度法會外，三寶寺駐錫法師與國際佛光會舊金山協會陸續舉辦其他各項弘法活動，如：佛學講座、家庭普照、禪修班、中英文佛學研討班、灣區各地讀書會、佛光書局、冬令救濟、義診、慰問老人院、臨終關懷，以達淨化人心的宗教功能。多年努力下，信眾需求增加，建築空間幾次調整仍不敷使用，故在佛光山開山星雲大師的指導下，特派如揚法師開始重建計畫；如揚法師為佛光山北加州總住持，統籌管理三寶寺、佛光寺、佛立門文教中心、菩提寺，在北加州實踐星雲大師人間佛教弘法。", "三寶寺興建經過2年的努力，終於在2021年9月9日將進行三寶寺重建公聽會。3月14日舊金山市府廳出席「舊金山土地使用性質公聽會 」通過。2024年11月舉行「上梁典禮」典禮。2025年3月大殿大佛定位，並舉辦一場新三寶寺興建座談會。今三寶寺即將完工，我們也已經回到1750 Van Ness Ave, San Francisco, CA 94109，繼續弘揚人間佛教。"],
   en: [
     'San Bao Temple began in 1987 at 5499 California Street, San Francisco. Under the guidance of Venerable Master Hsing Yun, Venerable Yi Men found the site at 1750 Van Ness Avenue, and through the joint effort of Venerable Yi Qin and devotees, the Fo Guang Bookstore opened there on New Year’s Day 1991. That March 27, Venerable Yi Zhao, the temple’s new head, asked the Master for an inscription for the shrine’s red pillars: “May the Dharma of Buddha’s Light abide in San Bao Temple; may merit and peace dwell in every devotee’s home.”',
     'For more than thirty years, alongside regular practice and annual services, the temple and the BLIA San Francisco chapter have offered Buddhist lectures, home blessings, meditation classes, Chinese and English study groups, book clubs across the Bay Area, the bookstore, winter relief, free clinics, visits to senior homes and hospice care.',
     'As the community grew, the old building could no longer serve it. At the Master’s direction, Venerable Ru Yang, head of Fo Guang Shan Northern California (overseeing San Bao Temple, Fo Guang Temple, Bodhi Temple and the Fo Li Men center), began the rebuilding.',
-    'After two years of work, the rebuild went to a public hearing on September 9, 2021, and was approved by San Francisco City Hall at a land-use hearing on March 14. The topping-out ceremony was held in November 2024, and the great Buddha was set in place in March 2025. The temple has now returned to 1750 Van Ness Ave to continue sharing Humanistic Buddhism.',
+    'After two years of work, the rebuild went to a public hearing on September 9, 2021, and was approved by San Francisco City Hall at a land-use hearing on March 14. The topping-out ceremony was held in November 2024, and the great Buddha was set in place in March 2025, followed by a forum on the new temple. With construction nearly complete, we have returned to 1750 Van Ness Ave, San Francisco, CA 94109, to continue sharing Humanistic Buddhism.',
   ],
 };
 
@@ -246,7 +246,7 @@ const zh = {
         { title: 'Food Bank 食物銀行', desc: '佛光人投入食物銀行義工，打包逾萬磅物資。', img: 'news/2025-12-20-1/1.jpg', href: '/news/2025-12-20-1/' },
         { title: '玩具物資收集', desc: '每年聖誕節協助消防局募集玩具與物資，五年不輟。', img: 'news/2025-12-18-1/1.jpg', href: '/news/2025-12-18-1/' },
       ] },
-      { id: 'calendar', kind: 'calendar', title: '寺院行事曆', lede: '2026 – 2027 年' },
+      { id: 'calendar', kind: 'calendar', title: '寺院行事曆', lede: '2026 – 2027 年全年活動。日期如有異動，以寺方公告為準。' },
     ] },
     tour: { title: '空間導覽', lede: '大雄寶殿、禪堂、庭園、天井、佛光書局、展覽空間與屋頂觀音。', banner: 'shrine-render.jpg', sections: [
       { kind: 'gallery', items: ['shrine-hall.jpg', 'courtyard.jpg', 'skylight-stair.jpg', 'buddha-bronze.jpg', 'guanyin-upper.jpg', 'bookstore-wide.jpg', 'zen-wall.jpg', 'courtyard-garden.jpg', 'exhibition.jpg', 'rooftop-guanyin.jpg', 'buddha-wood.jpg', 'facade-sky.jpg', 'lanterns-dining.jpg', 'sutra-copying.jpg'] },
@@ -266,7 +266,7 @@ const zh = {
       ] },
       { kind: 'faq', title: '加入義工', items: [
         { q: '如何報名？', a: '請來電 (415) 776-6538 或來信 sanbao@ibps.org，告訴我們您有興趣的組別。', href: 'mailto:sanbao@ibps.org', link: '來信報名' },
-        { q: '需要經驗嗎？', a: '不需要。寺方每年舉辦義工培訓日（2027 年 3/27、10/30）。', href: '/news/2026-01-12-2/', link: '義工培訓紀實' },
+        { q: '需要經驗嗎？', a: '不需要。寺方每年舉辦義工培訓日。', href: '/news/2026-01-12-2/', link: '義工培訓紀實' },
       ] },
     ] },
     contact: { title: '聯絡我們', lede: 'AMERICAN BUDDHIST CULTURAL SOCIETY・1750 Van Ness Ave, San Francisco, CA 94109', sections: [
@@ -404,7 +404,7 @@ const en = {
         { title: 'Food Bank', desc: 'Volunteers packing over 10,000 lb of food.', img: 'news/2025-12-20-1/1.jpg' },
         { title: 'Toy & supplies drive', desc: 'Five years of Christmas toy drives with the SF Fire Department.', img: 'news/2025-12-18-1/1.jpg' },
       ] },
-      { id: 'calendar', kind: 'calendar', title: 'Temple calendar', lede: '2026 – 2027' },
+      { id: 'calendar', kind: 'calendar', title: 'Temple calendar', lede: 'Events for 2026 – 2027. Dates may change; please check the latest announcements.' },
     ] },
     tour: { title: 'Temple tour', lede: 'Shrine hall, meditation hall, courtyard, light well, bookstore, exhibition space and the rooftop Guanyin.', banner: 'shrine-render.jpg', sections: [
       { kind: 'gallery', items: ['shrine-hall.jpg', 'courtyard.jpg', 'skylight-stair.jpg', 'buddha-bronze.jpg', 'guanyin-upper.jpg', 'bookstore-wide.jpg', 'zen-wall.jpg', 'courtyard-garden.jpg', 'exhibition.jpg', 'rooftop-guanyin.jpg', 'buddha-wood.jpg', 'facade-sky.jpg', 'lanterns-dining.jpg', 'sutra-copying.jpg'] },
@@ -424,7 +424,7 @@ const en = {
       ] },
       { kind: 'faq', title: 'Join a team', items: [
         { q: 'How do I sign up?', a: 'Call (415) 776-6538 or email sanbao@ibps.org with the team you are interested in.', href: 'mailto:sanbao@ibps.org', link: 'Email us' },
-        { q: 'Do I need experience?', a: 'No. The temple holds volunteer training days (Mar 27 and Oct 30, 2027).' },
+        { q: 'Do I need experience?', a: 'No. The temple holds volunteer training days every year.' },
       ] },
     ] },
     contact: { title: 'Contact', lede: 'American Buddhist Cultural Society · 1750 Van Ness Ave, San Francisco, CA 94109', sections: [
