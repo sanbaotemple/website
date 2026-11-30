@@ -28,6 +28,10 @@
   ],
   "rewrites": [
     {
+      "source": "/form/api/:fn/",
+      "destination": "https://sanbao-dharma-2026.vercel.app/api/:fn"
+    },
+    {
       "source": "/form/",
       "destination": "https://sanbao-dharma-2026.vercel.app/"
     },
