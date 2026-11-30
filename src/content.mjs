@@ -249,7 +249,7 @@ const zh = {
       { id: 'calendar', kind: 'calendar', title: '寺院行事曆', lede: '2026 – 2027 年全年活動。日期如有異動，以寺方公告為準。' },
     ] },
     tour: { title: '空間導覽', lede: '大雄寶殿、禪堂、庭園、天井、佛光書局、展覽空間與屋頂觀音。', banner: 'shrine-render.jpg', sections: [
-      { kind: 'gallery', items: ['shrine-hall.jpg', 'courtyard.jpg', 'skylight-stair.jpg', 'buddha-bronze.jpg', 'guanyin-upper.jpg', 'bookstore-wide.jpg', 'zen-wall.jpg', 'courtyard-garden.jpg', 'exhibition.jpg', 'rooftop-guanyin.jpg', 'buddha-wood.jpg', 'facade-sky.jpg', 'lanterns-dining.jpg', 'sutra-copying.jpg'] },
+      { kind: 'gallery', items: ['shrine-hall.jpg', 'courtyard.jpg', 'skylight-stair.jpg', 'bookstore-shelf.jpg', 'guanyin-upper.jpg', 'bookstore-wide.jpg', 'zen-wall.jpg', 'courtyard-garden.jpg', 'exhibition.jpg', 'rooftop-guanyin.jpg', 'buddha-wood.jpg', 'facade-sky.jpg', 'lanterns-dining.jpg', 'sutra-copying.jpg'] },
     ] },
     news: { title: '人間報導', lede: '慈善行動、社區關懷與道場紀實。', sections: [] },
     volunteer: { title: '義工服務', lede: '在服務中修福修慧、廣結善緣。歡迎依興趣加入。', sections: [
@@ -407,7 +407,7 @@ const en = {
       { id: 'calendar', kind: 'calendar', title: 'Temple calendar', lede: 'Events for 2026 – 2027. Dates may change; please check the latest announcements.' },
     ] },
     tour: { title: 'Temple tour', lede: 'Shrine hall, meditation hall, courtyard, light well, bookstore, exhibition space and the rooftop Guanyin.', banner: 'shrine-render.jpg', sections: [
-      { kind: 'gallery', items: ['shrine-hall.jpg', 'courtyard.jpg', 'skylight-stair.jpg', 'buddha-bronze.jpg', 'guanyin-upper.jpg', 'bookstore-wide.jpg', 'zen-wall.jpg', 'courtyard-garden.jpg', 'exhibition.jpg', 'rooftop-guanyin.jpg', 'buddha-wood.jpg', 'facade-sky.jpg', 'lanterns-dining.jpg', 'sutra-copying.jpg'] },
+      { kind: 'gallery', items: ['shrine-hall.jpg', 'courtyard.jpg', 'skylight-stair.jpg', 'bookstore-shelf.jpg', 'guanyin-upper.jpg', 'bookstore-wide.jpg', 'zen-wall.jpg', 'courtyard-garden.jpg', 'exhibition.jpg', 'rooftop-guanyin.jpg', 'buddha-wood.jpg', 'facade-sky.jpg', 'lanterns-dining.jpg', 'sutra-copying.jpg'] },
     ] },
     news: { title: 'News', lede: 'Charity, community care and temple life.', sections: [] },
     volunteer: { title: 'Volunteer', lede: 'Serve, cultivate, and make good connections. Join the team that fits you.', sections: [
