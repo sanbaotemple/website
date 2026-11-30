@@ -184,12 +184,10 @@ function page(c, lang, path, { title, desc, body, img: ogImg }) {
 }
 
 function home(c, lang) {
-  const h = c.home.hero, next = eventList(lang).find(e => e.st === 'open' && e.form);
-  const nextInfo = next && (c.eventInfo[next.id] || {});
-  // Alora-style hero: big title + one white button bottom-left, next-service card bottom-right
+  const h = c.home.hero;
+  // Alora-style hero: big title + one white button bottom-left
   const [title, sub] = Array.isArray(h.title) ? [h.title[1], h.title[0]] : [h.title, h.sub];
-  const card = next ? `<a class="next-card" href="${FORM_URL}/?event=${esc(next.id)}"><div class="nc-top"><span class="k"><span class="dot" aria-hidden="true"></span>${esc(c.ui.nextService)}</span><span class="d">${esc(evDate(next, lang))}</span></div><div class="t">${esc(lang === 'en' ? (nextInfo.en || next.title) : next.title)}</div><span class="go">${esc(c.ui.registerOnline)} ${arrow}</span></a>` : '';
-  const heroHTML = `<section class="hero hero-a" style="--pos:${h.pos || '50% 40%'}">${img(h.img, h.alt, '', true)}<div class="wrap"><div class="hero-copy"><h1 class="display">${esc(title)}</h1>${sub ? `<p class="sub">${esc(sub)}</p>` : ''}<div class="cta"><a class="btn btn-light" href="${href(lang, h.cta1.href)}">${esc(h.cta1.label)} ${arrow}</a></div></div>${card}</div></section>`;
+  const heroHTML = `<section class="hero hero-a" style="--pos:${h.pos || '50% 40%'}">${img(h.img, h.alt, '', true)}<div class="wrap"><div class="hero-copy"><h1 class="display">${esc(title)}</h1>${sub ? `<p class="sub">${esc(sub)}</p>` : ''}<div class="cta"><a class="btn btn-light" href="${href(lang, h.cta1.href)}">${esc(h.cta1.label)} ${arrow}</a></div></div></div></section>`;
   return heroHTML + c.home.sections.map(s => section(s, c, lang)).join('');
 }
 

@@ -304,7 +304,7 @@ const en = {
     { label: 'Contact', href: '/contact/' },
   ],
   home: {
-    hero: { img: 'facade-hero.jpg', pos: '50% 72%', alt: 'San Bao Temple facade', title: ['American Buddhist Cultural Society', 'San Bao Temple'], small: true, sub: '', cta1: { label: 'Upcoming services', href: '/events/' }, cta2: { label: 'Plan a visit', href: '/contact/' } },
+    hero: { img: 'facade-hero.jpg', pos: '50% 72%', alt: 'Fo Guang Shan San Bao Temple facade', title: ['American Buddhist Cultural Society', 'Fo Guang Shan San Bao Temple'], small: true, sub: '', cta1: { label: 'Upcoming services', href: '/events/' }, cta2: { label: 'Plan a visit', href: '/contact/' } },
     sections: [
       { kind: 'welcome', title: 'Welcome', body: 'San Bao Temple has served San Francisco since 1987 and has stood on Van Ness Avenue since 1991. Rebuilt from the ground up, the new temple reopened on New Year’s Day 2026 with a main shrine, meditation hall, bookstore, exhibition space and classrooms.\n\nFollowing Venerable Master Hsing Yun’s Humanistic Buddhism, we share the Dharma through culture, education, charity and practice together.', link: { label: 'Our history', href: '/about/' }, tiles: [
         { label: 'Announcements', href: '#notice', img: 'poster-amitabha.jpg' },
