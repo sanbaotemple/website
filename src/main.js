@@ -82,7 +82,7 @@
       // Temple calligraphy logo, centered at the foot of the card (falls back to text).
       try { const logo = new Image(); logo.src = '/img/logo.png'; await logo.decode(); const lw = 380, lh2 = lw * logo.naturalHeight / logo.naturalWidth; g.drawImage(logo, (W - lw) / 2, H - 150 - lh2 / 2, lw, lh2); }
       catch { g.fillStyle = '#5f574c'; g.font = '500 30px "Noto Serif TC", serif'; g.fillText(card.dataset.site || '', W / 2, H - 150); }
-      const a = document.createElement('a'); a.download = 'sanbao-saying.png'; a.href = c.toDataURL('image/png'); a.click();
+      const a = document.createElement('a'); a.download = 'master-hsing-yun-dharma-words.png'; a.href = c.toDataURL('image/png'); a.click();
     }));
     show(); paint(); addEventListener('resize', () => { if (!card.classList.contains('done')) paint(); });
   });
