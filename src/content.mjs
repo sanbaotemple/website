@@ -3,7 +3,9 @@
 // Event dates & registration windows come from the registration site (forms.js),
 // so they are NOT repeated here — only display extras (photo, English name).
 
-export const FORM_URL = 'https://sanbao-dharma-2026.vercel.app';
+// The registration form is its own Vercel project, served here at /form/ through a rewrite (vercel.json).
+export const FORM_URL = '/form';
+export const FORM_ORIGIN = 'https://sanbao-dharma-2026.vercel.app'; // where the build reads forms.js
 
 const site = {
   phone: '(415) 776-6538', phoneTel: '+14157766538', email: 'sanbao@ibps.org',
