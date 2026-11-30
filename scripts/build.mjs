@@ -149,7 +149,7 @@ function navHTML(c, lang, path) {
   const items = c.nav.map(n => `<li>${n.sub ? `<a href="${href(lang, n.href)}"${path === n.href ? ' aria-current="page"' : ''}>${esc(n.label)}</a><ul class="drop">${n.sub.map(s => `<li><a href="${href(lang, s.href)}"${ext(s.href)}>${esc(s.label)}</a></li>`).join('')}</ul>` : `<a href="${href(lang, n.href)}"${path === n.href ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`}</li>`).join('');
   const sheet = c.nav.map(n => `<li><a href="${href(lang, n.href)}">${esc(n.label)}</a>${n.sub ? `<div class="sub">${n.sub.map(s => `<a href="${href(lang, s.href)}"${ext(s.href)}>${esc(s.label)}</a>`).join('')}</div>` : ''}</li>`).join('');
   const switchTo = lang === 'en' ? (path === '/' ? '/' : path) : '/en' + (path === '/' ? '/' : path);
-  return `<nav class="nav" id="nav" aria-label="${esc(c.ui.mainNav)}">
+  return `<nav class="nav${path === '/' ? ' over' : ''}" id="nav" aria-label="${esc(c.ui.mainNav)}">
   <a class="brand" href="${href(lang, '/')}"><img src="/img/logo.png" alt="${esc(c.site.name)}" width="180" height="39"></a>
   <ul class="nav-links">${items}</ul>
   <div class="nav-tools"><a class="lang" href="${href(lang, '/events/#calendar')}">${esc(c.ui.calendar)}</a><a class="lang" href="${switchTo}" hreflang="${lang === 'en' ? 'zh-Hant' : 'en'}">${lang === 'en' ? '中文' : 'EN'}</a><a class="btn btn-ink btn-sm" href="${FORM_URL}/">${esc(c.ui.registerShort)}</a>
@@ -186,7 +186,10 @@ function page(c, lang, path, { title, desc, body, img: ogImg }) {
 function home(c, lang) {
   const h = c.home.hero, next = eventList(lang).find(e => e.st === 'open' && e.form);
   const nextInfo = next && (c.eventInfo[next.id] || {});
-  const heroHTML = `<section class="hero" style="--pos:${h.pos || '50% 40%'}">${img(h.img, h.alt, '', true)}<h1 class="sr-only">${esc((Array.isArray(h.title) ? h.title : [h.title]).join(' '))}</h1></section>`;
+  // Alora-style hero: big title + one white button bottom-left, next-service card bottom-right
+  const [title, sub] = Array.isArray(h.title) ? [h.title[1], h.title[0]] : [h.title, h.sub];
+  const card = next ? `<a class="next-card" href="${FORM_URL}/?event=${esc(next.id)}"><div class="nc-top"><span class="k"><span class="dot" aria-hidden="true"></span>${esc(c.ui.nextService)}</span><span class="d">${esc(evDate(next, lang))}</span></div><div class="t">${esc(lang === 'en' ? (nextInfo.en || next.title) : next.title)}</div><span class="go">${esc(c.ui.registerOnline)} ${arrow}</span></a>` : '';
+  const heroHTML = `<section class="hero hero-a" style="--pos:${h.pos || '50% 40%'}">${img(h.img, h.alt, '', true)}<div class="wrap"><div class="hero-copy"><h1 class="display">${esc(title)}</h1>${sub ? `<p class="sub">${esc(sub)}</p>` : ''}<div class="cta"><a class="btn btn-light" href="${href(lang, h.cta1.href)}">${esc(h.cta1.label)} ${arrow}</a></div></div>${card}</div></section>`;
   return heroHTML + c.home.sections.map(s => section(s, c, lang)).join('');
 }
 
