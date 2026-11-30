@@ -249,7 +249,7 @@ const zh = {
       { id: 'calendar', kind: 'calendar', title: '寺院行事曆', lede: '2026 – 2027 年全年活動。日期如有異動，以寺方公告為準。' },
     ] },
     tour: { title: '空間導覽', lede: '大雄寶殿、禪堂、庭園、天井、佛光書局、展覽空間與屋頂觀音。', banner: 'shrine-render.jpg', sections: [
-      { kind: 'gallery', items: ['shrine-hall.jpg', 'courtyard.jpg', 'skylight-stair.jpg', 'buddha-bronze.jpg', 'guanyin-upper.jpg', 'bookstore-wide.jpg', 'zen-wall.jpg', 'courtyard-garden.jpg', 'exhibition.jpg', 'rooftop-guanyin.jpg', 'buddha-wood.jpg', 'facade-sky.jpg', 'lanterns-dining.jpg', 'sutra-copying.jpg'] },
+      { kind: 'gallery', items: ['shrine-hall.jpg', 'courtyard.jpg', 'skylight-stair.jpg', 'bookstore-shelf.jpg', 'guanyin-upper.jpg', 'bookstore-wide.jpg', 'zen-wall.jpg', 'courtyard-garden.jpg', 'exhibition.jpg', 'rooftop-guanyin.jpg', 'buddha-wood.jpg', 'facade-sky.jpg', 'lanterns-dining.jpg', 'sutra-copying.jpg'] },
     ] },
     news: { title: '人間報導', lede: '慈善行動、社區關懷與道場紀實。', sections: [] },
     volunteer: { title: '義工服務', lede: '在服務中修福修慧、廣結善緣。歡迎依興趣加入。', sections: [
@@ -304,7 +304,7 @@ const en = {
     { label: 'Contact', href: '/contact/' },
   ],
   home: {
-    hero: { img: 'facade-hero.jpg', pos: '50% 72%', alt: 'San Bao Temple facade', title: ['American Buddhist Cultural Society', 'San Bao Temple'], small: true, sub: '', cta1: { label: 'Upcoming services', href: '/events/' }, cta2: { label: 'Plan a visit', href: '/contact/' } },
+    hero: { img: 'facade-hero.jpg', pos: '50% 72%', alt: 'Fo Guang Shan San Bao Temple facade', title: ['American Buddhist Cultural Society', 'Fo Guang Shan San Bao Temple'], small: true, sub: '', cta1: { label: 'Upcoming services', href: '/events/' }, cta2: { label: 'Plan a visit', href: '/contact/' } },
     sections: [
       { kind: 'welcome', title: 'Welcome', body: 'San Bao Temple has served San Francisco since 1987 and has stood on Van Ness Avenue since 1991. Rebuilt from the ground up, the new temple reopened on New Year’s Day 2026 with a main shrine, meditation hall, bookstore, exhibition space and classrooms.\n\nFollowing Venerable Master Hsing Yun’s Humanistic Buddhism, we share the Dharma through culture, education, charity and practice together.', link: { label: 'Our history', href: '/about/' }, tiles: [
         { label: 'Announcements', href: '#notice', img: 'poster-amitabha.jpg' },
@@ -407,7 +407,7 @@ const en = {
       { id: 'calendar', kind: 'calendar', title: 'Temple calendar', lede: 'Events for 2026 – 2027. Dates may change; please check the latest announcements.' },
     ] },
     tour: { title: 'Temple tour', lede: 'Shrine hall, meditation hall, courtyard, light well, bookstore, exhibition space and the rooftop Guanyin.', banner: 'shrine-render.jpg', sections: [
-      { kind: 'gallery', items: ['shrine-hall.jpg', 'courtyard.jpg', 'skylight-stair.jpg', 'buddha-bronze.jpg', 'guanyin-upper.jpg', 'bookstore-wide.jpg', 'zen-wall.jpg', 'courtyard-garden.jpg', 'exhibition.jpg', 'rooftop-guanyin.jpg', 'buddha-wood.jpg', 'facade-sky.jpg', 'lanterns-dining.jpg', 'sutra-copying.jpg'] },
+      { kind: 'gallery', items: ['shrine-hall.jpg', 'courtyard.jpg', 'skylight-stair.jpg', 'bookstore-shelf.jpg', 'guanyin-upper.jpg', 'bookstore-wide.jpg', 'zen-wall.jpg', 'courtyard-garden.jpg', 'exhibition.jpg', 'rooftop-guanyin.jpg', 'buddha-wood.jpg', 'facade-sky.jpg', 'lanterns-dining.jpg', 'sutra-copying.jpg'] },
     ] },
     news: { title: 'News', lede: 'Charity, community care and temple life.', sections: [] },
     volunteer: { title: 'Volunteer', lede: 'Serve, cultivate, and make good connections. Join the team that fits you.', sections: [
