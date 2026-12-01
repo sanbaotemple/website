@@ -42,12 +42,15 @@
       card.classList.remove('done'); checks = 0;
     };
     const show = () => { const x = quotes[order[at % order.length]]; const zh = /[\u3400-\u9fff]/.test(x.text), n = x.text.length * (zh ? 3 : 1); card.dataset.len = n < 130 ? 's' : n < 220 ? 'm' : n < 340 ? 'l' : 'xl'; q.innerHTML = ''; q.append(x.text); if (x.note) { const s = document.createElement('small'); s.textContent = x.note; q.append(s); } };
+    // Big brush (about 1/5 of the card wide) drawn as a stroke, so fast swipes leave no gaps
+    let last = null;
     const erase = e => {
-      if (!drawing) return; const r = cv.getBoundingClientRect();
-      ctx.globalCompositeOperation = 'destination-out'; ctx.beginPath(); ctx.arc(e.clientX - r.left, e.clientY - r.top, 26, 0, Math.PI * 2); ctx.fill();
-      if (++checks % 12 === 0) { const d = ctx.getImageData(0, 0, cv.width, cv.height).data; let clear = 0; for (let i = 3; i < d.length; i += 64) if (!d[i]) clear++; if (clear / (d.length / 64) > .45) card.classList.add('done'); }
+      if (!drawing) return; const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      ctx.globalCompositeOperation = 'destination-out'; ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(70, Math.min(r.width, r.height) * .2);
+      ctx.beginPath(); ctx.moveTo(...(last || [x, y])); ctx.lineTo(x + .01, y); ctx.stroke(); last = [x, y];
+      if (++checks % 8 === 0) { const d = ctx.getImageData(0, 0, cv.width, cv.height).data; let clear = 0; for (let i = 3; i < d.length; i += 64) if (!d[i]) clear++; if (clear / (d.length / 64) > .35) card.classList.add('done'); }
     };
-    cv.addEventListener('pointerdown', e => { drawing = true; cv.setPointerCapture(e.pointerId); erase(e); });
+    cv.addEventListener('pointerdown', e => { drawing = true; last = null; cv.setPointerCapture(e.pointerId); erase(e); });
     cv.addEventListener('pointermove', erase);
     addEventListener('pointerup', () => drawing = false);
     card.querySelector('[data-scratch-reveal]').addEventListener('click', () => card.classList.add('done'));
