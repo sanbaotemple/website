@@ -688,3 +688,7 @@ html[lang=en] .hero-a .display{letter-spacing:-.01em;font-size:clamp(40px,6vw,84
   .nav-links,.nav-tools .lang,.nav-tools .btn-ghost{display:none}
   .menu-btn{display:inline-flex}
 }
+
+/* Dropdown keeps dark text even when the nav sits transparent over the hero */
+.nav.over:not(.is-stuck) .nav-links .drop a{color:var(--ink)}
+.nav.over:not(.is-stuck) .nav-links .drop a:hover,.nav-links .drop a:hover{color:var(--night);background:rgba(30,26,21,.06)}
