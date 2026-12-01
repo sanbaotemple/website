@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url';
 
 const ROOT = new URL('../', import.meta.url);
 const out = p => new URL('dist/' + p, ROOT);
-const { content, FORM_URL, FORM_ORIGIN, PARTNERS } = await import(new URL('src/content.mjs', ROOT));
+const { content, FORM_URL, FORM_ORIGIN } = await import(new URL('src/content.mjs', ROOT));
 
 // Event dates come from the registration site so they never drift apart.
 // Falls back to the vendored snapshot when offline.
@@ -166,7 +166,7 @@ function footerHTML(c, lang) {
   <div><h4>${esc(c.ui.visit)}</h4><ul><li><a href="${s.mapUrl}" target="_blank" rel="noopener">${esc(s.address)}</a></li><li>${esc(s.hours)}</li></ul></div>
   <div><h4>${esc(c.ui.contact)}</h4><ul><li><a href="tel:${s.phoneTel}">${esc(s.phone)}</a></li><li><a href="mailto:${s.email}">${esc(s.email)}</a></li></ul></div>
   <div><h4>${esc(c.ui.friends)}</h4><ul>${c.friends.map(l => `<li><a href="${l.href}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('')}</ul></div>
-</div><div class="partners">${PARTNERS.map(x => `<a href="${x.href}" target="_blank" rel="noopener"><img src="/img/partners/${x.img}" alt="${esc(x[lang])}" loading="lazy"></a>`).join('')}${s.social.filter(x => x.label === 'Facebook').map(x => `<a class="fb" href="${x.href}" target="_blank" rel="noopener" aria-label="Facebook">${ICONS.Facebook}</a>`).join('')}</div><div class="bot"><span>${esc(c.footer.rights)}</span><span>${c.nav.map(n => `<a href="${href(lang, n.href)}">${esc(n.label)}</a>`).join('　')}</span></div></div></footer>`;
+</div><div class="bot"><span>${esc(c.footer.rights)}</span><span>${c.nav.map(n => `<a href="${href(lang, n.href)}">${esc(n.label)}</a>`).join('　')}</span></div></div></footer>`;
 }
 
 function page(c, lang, path, { title, desc, body, img: ogImg }) {

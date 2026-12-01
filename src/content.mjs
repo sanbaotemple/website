@@ -82,15 +82,6 @@ const eventInfo = {
 };
 
 // 友善連結（首頁文本素材）
-// Logo strip in the footer, same links as the old sanbaotemple.org footer
-export const PARTNERS = [
-  { img: '365.jpg', href: 'http://www.hsilai.org/tc/365/indexTree.php', zh: '星雲大師 365 日', en: 'Venerable Master Hsing Yun: 365 Days' },
-  { img: 'sfyad.png', href: 'https://www.sfyad.org/', zh: '佛光青年舊金山分團 SFYAD', en: 'SFYAD (BLIA Young Adult Division, San Francisco)' },
-  { img: 'fgsihb-art.jpg', href: 'http://www.fgsihb.org/art.asp', zh: '人間佛教學報・藝文', en: 'Humanistic Buddhism: Journal, Arts, and Culture' },
-  { img: 'fgsihb.jpg', href: 'http://www.fgsihb.org', zh: '佛光山人間佛教研究院', en: 'Fo Guang Shan Institute of Humanistic Buddhism' },
-  { img: 'school.jpg', href: 'http://www.fgsfgc.org/index.php', zh: '佛光山百萬人興學', en: 'Fo Guang Shan Million Donors for Education' },
-];
-
 const friends = {
   zh: [
     { label: '佛光山全球資訊網', href: 'https://www.fgs.org.tw/' },
