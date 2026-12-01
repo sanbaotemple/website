@@ -688,3 +688,13 @@ html[lang=en] .hero-a .display{letter-spacing:-.01em;font-size:clamp(40px,6vw,84
   .nav-links,.nav-tools .lang,.nav-tools .btn-ghost{display:none}
   .menu-btn{display:inline-flex}
 }
+
+/* footer logo strip (links carried over from the old sanbaotemple.org footer) */
+footer.site .partners{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;margin-top:48px;padding-top:32px;border-top:1px solid rgba(255,255,255,.1)}
+footer.site .partners a{display:block;border-radius:8px;overflow:hidden;opacity:.92;transition:opacity .2s}
+footer.site .partners a:hover{opacity:1}
+footer.site .partners img{display:block;height:56px;width:auto}
+footer.site .partners .fb{display:grid;place-items:center;width:56px;height:56px;background:#5b7bd5;color:#fff}
+footer.site .partners .fb svg{width:28px;height:28px;fill:currentColor}
+footer.site .partners + .bot{margin-top:32px}
+@media (max-width:760px){footer.site .partners img{height:44px}footer.site .partners .fb{width:44px;height:44px}}
