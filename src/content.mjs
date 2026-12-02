@@ -65,7 +65,7 @@ const calendar = [
 
 // Extras for events listed in the registration site's forms.js
 const eventInfo = {
-  'amitabha-2026': { en: 'Amitabha Buddha Dharma Service', img: 'poster-amitabha.jpg' },
+  'amitabha-2026': { en: 'Amitabha Buddha Dharma Service', img: 'poster-amitabha.jpg', fit: true },
   'guardians-2026': { en: 'Dharma Protectors Merit Dedication', img: 'news/2026-01-03-2/1.jpg' },
   'light-2027': { en: '2027 Light Offering', img: 'news/2026-03-08-2/1.jpg' },
   'peace-lantern-2027': { en: 'Peace Lantern Service', img: 'news/2026-02-18-1/1.jpg' },
@@ -136,7 +136,7 @@ const history = {
 const zh = {
   site: { ...site, name: '佛光山三寶寺', society: 'American Buddhist Cultural Society', address: '1750 Van Ness Ave, San Francisco, CA 94109', hours: '週二至週日 10:00 – 16:00（週一休息）', desc: '佛光山三寶寺位於舊金山 Van Ness 大道，提供法會共修、佛學課程、社區關懷與義工服務。' },
   ui: { register: '線上登記', registerShort: '法會登記', registerOnline: '線上登記', registering: '登記中', donate: '護寺捐款', calendar: '行事曆', nextService: '下一場法會', opensOn: d => `${Number(d.slice(5, 7))}/${Number(d.slice(8))} 開放登記`, byPhone: '請致電寺方登記', menu: '選單', mainNav: '主選單', skip: '跳到主要內容', visit: '參訪', contact: '聯絡', friends: '友善連結', date: '日期', event: '活動', older: '上一篇', newer: '下一篇', poster: '海報', close: '關閉', open: '線上登記', prev: '上一張', next: '下一張', save: '儲存星雲法語', signup: '報名', signupSoon: '報名連結即將提供', courseCount: n => `${n} 門課程`, newsInChinese: '' },
-  eventInfo: Object.fromEntries(Object.entries(eventInfo).map(([k, v]) => [k, { img: v.img }])), eventFallbackImg: 'shrine-hall.jpg',
+  eventInfo: Object.fromEntries(Object.entries(eventInfo).map(([k, v]) => [k, { img: v.img, fit: v.fit }])), eventFallbackImg: 'shrine-hall.jpg',
   calendar, friends: friends.zh,
   nav: [
     { label: '認識三寶寺', href: '/about/', sub: [{ label: '建寺緣起', href: '/about/#temple' }, { label: '設計理念', href: '/about/#design' }, { label: '佛光山宗旨', href: '/about/#fgs' }, { label: '佛光會・青年團', href: '/about/#blia' }] },
@@ -152,7 +152,7 @@ const zh = {
     sections: [
       { kind: 'welcome', title: '三寶寺歡迎您', body: '佛光山三寶寺自 1987 年在舊金山弘法，1991 年於 Van Ness 大道落成。重建後的新道場於 2026 年元旦重新開放，設有大雄寶殿、禪堂、佛光書局、展覽空間與教室。\n\n秉承星雲大師「人間佛教」的理念，以文化弘揚佛法，以教育培養人才，以慈善福利社會，以共修淨化人心。', link: { label: '建寺緣起', href: '/about/' }, tiles: [
         { label: '最新公告', href: '#notice', img: 'poster-amitabha.jpg' },
-        { label: '近期法會', href: '/events/#upcoming', img: 'shrine-hall.jpg' },
+        { label: '近期法會', href: '/events/#upcoming', img: 'poster-amitabha.jpg', fit: true },
         { label: '空間導覽', href: '/tour/', img: 'courtyard.jpg' },
         { label: '人間報導', href: '/news/', img: 'lanterns-dining.jpg' },
         { label: '課程講座', href: '/events/#classes', img: 'lecture.jpg' },
@@ -306,11 +306,11 @@ const en = {
     { label: 'Contact', href: '/contact/' },
   ],
   home: {
-    hero: { img: 'facade-hero.jpg', pos: '50% 72%', alt: 'Fo Guang Shan San Bao Temple facade', title: ['American Buddhist Cultural Society', 'Fo Guang Shan San Bao Temple'], small: true, sub: '', cta1: { label: 'Upcoming services', href: '/events/' }, cta2: { label: 'Plan a visit', href: '/contact/' } },
+    hero: { img: 'facade-hero.jpg', pos: '50% 72%', alt: 'Fo Guang Shan San Bao Temple facade', title: ['Fo Guang Shan San Bao Temple', 'American Buddhist Cultural Society'], small: true, sub: '', cta1: { label: 'Upcoming services', href: '/events/' }, cta2: { label: 'Plan a visit', href: '/contact/' } },
     sections: [
       { kind: 'welcome', title: 'Welcome', body: 'San Bao Temple has served San Francisco since 1987 and has stood on Van Ness Avenue since 1991. Rebuilt from the ground up, the new temple reopened on New Year’s Day 2026 with a main shrine, meditation hall, bookstore, exhibition space and classrooms.\n\nFollowing Venerable Master Hsing Yun’s Humanistic Buddhism, we share the Dharma through culture, education, charity and practice together.', link: { label: 'Our history', href: '/about/' }, tiles: [
         { label: 'Announcements', href: '#notice', img: 'poster-amitabha.jpg' },
-        { label: 'Services', href: '/events/#upcoming', img: 'shrine-hall.jpg' },
+        { label: 'Services', href: '/events/#upcoming', img: 'poster-amitabha.jpg', fit: true },
         { label: 'Temple tour', href: '/tour/', img: 'courtyard.jpg' },
         { label: 'News', href: '/news/', img: 'lanterns-dining.jpg' },
         { label: 'Classes', href: '/events/#classes', img: 'lecture.jpg' },
