@@ -26,7 +26,7 @@ const img = (src, alt = '', cls = '', eager = false) => src ? `<img src="/img/${
 const paras = t => (Array.isArray(t) ? t : String(t ?? '').split(/\n\s*\n/)).filter(Boolean).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
 
 function href(lang, path) {
-  if (/^(https?:|mailto:|tel:|#)/.test(path)) return path;
+  if (/^(https?:|mailto:|tel:|#)/.test(path) || path.startsWith(FORM_URL + '/')) return path;
   return (lang === 'en' ? '/en' : '') + path;
 }
 const ext = h => /^https?:/.test(h) ? ' target="_blank" rel="noopener"' : '';
@@ -54,7 +54,7 @@ function evCard(e, c, lang) {
   const open = e.st === 'open';
   const title = lang === 'en' ? (info.en || e.title) : e.title;
   return `<article class="ev reveal" data-close="${e.w.close}" data-open="${e.w.open}">
-  <div class="img">${img(info.img || c.eventFallbackImg, title)}</div>
+  <div class="img${info.fit ? ' fit' : ''}"${info.fit ? ` style="--bg:url('/img/${esc(info.img)}')"` : ''}>${img(info.img || c.eventFallbackImg, title)}</div>
   <div class="body">
     <div class="meta"><span>${esc(evDate(e, lang))}</span>${open ? `<span class="pill open">${esc(ui.registering)}</span>` : e.form ? '' : ''}</div>
     <h3 class="t">${esc(title)}</h3>
@@ -84,7 +84,7 @@ const R = {
   },
   band: (s, c, lang) => `<div class="band reveal${s.reverse ? ' rev' : ''}"><div class="inner"><div class="media">${img(s.img, s.alt || '')}</div><div class="text">${s.kicker ? `<div class="eyebrow" style="color:#e3c78f">${esc(s.kicker)}</div>` : ''}<blockquote>${esc(s.quote)}</blockquote><div class="who">${esc(s.who)}</div>${s.body ? `<div style="margin-top:20px">${paras(s.body)}</div>` : ''}${s.link ? `<a class="link" href="${href(lang, s.link.href)}"${ext(s.link.href)}>${esc(s.link.label)} →</a>` : ''}</div></div></div>`,
   embed: (s) => `<div class="reveal" style="border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);aspect-ratio:${s.ratio || '16/9'}"><iframe src="${esc(s.src)}" title="${esc(s.title)}" loading="lazy" style="width:100%;height:100%;border:0" ${s.allow ? `allow="${esc(s.allow)}"` : ''}></iframe></div>`,
-  welcome: (s, c, lang) => `<div class="welcome"><div class="reveal"><h2 class="h2" style="margin-bottom:20px">${esc(s.title)}</h2><div class="prose">${paras(s.body)}</div>${s.link ? `<a class="link" href="${href(lang, s.link.href)}">${esc(s.link.label)} →</a>` : ''}</div><div class="quick">${s.tiles.map(t => `<a class="reveal" href="${href(lang, t.href)}"${ext(t.href)}>${img(t.img, '')}<span>${esc(t.label)}</span></a>`).join('')}</div></div>`,
+  welcome: (s, c, lang) => `<div class="welcome"><div class="reveal"><h2 class="h2" style="margin-bottom:20px">${esc(s.title)}</h2><div class="prose">${paras(s.body)}</div>${s.link ? `<a class="link" href="${href(lang, s.link.href)}">${esc(s.link.label)} →</a>` : ''}</div><div class="quick">${s.tiles.map(t => `<a class="reveal${t.fit ? ' fit' : ''}" href="${href(lang, t.href)}"${ext(t.href)}${t.fit ? ` style="--bg:url('/img/${esc(t.img)}')"` : ''}>${img(t.img, '')}<span>${esc(t.label)}</span></a>`).join('')}</div></div>`,
   // announcements: posters on the left, dated rows on the right
   notice: (s, c, lang) => `<div class="slides reveal" data-slides aria-roledescription="carousel" aria-label="${esc(s.title)}"><div class="track">${s.posters.map((p, n) => `<a class="slide${n === 0 ? ' on' : ''}" href="${p.href ? href(lang, p.href) : '/img/' + esc(p.img)}"${p.href ? ext(href(lang, p.href)) : ' data-lightbox'} style="--bg:url('/img/${esc(p.img)}')" aria-label="${esc(p.alt)}${p.cta ? '・' + esc(p.cta) : ''}" aria-hidden="${n !== 0}" tabindex="${n === 0 ? 0 : -1}">${img(p.img, p.alt, '', n === 0)}${p.cta ? `<span class="slide-cta">${esc(p.cta)} →</span>` : ''}</a>`).join('')}</div>${s.posters.length > 1 ? `<button type="button" class="nav-prev" aria-label="${esc(c.ui.prev)}">‹</button><button type="button" class="nav-next" aria-label="${esc(c.ui.next)}">›</button><div class="dots">${s.posters.map((p, n) => `<button type="button" aria-label="${n + 1}"${n === 0 ? ' aria-current="true"' : ''}></button>`).join('')}</div>` : ''}</div>`,
   // latest news cards
@@ -169,14 +169,17 @@ function footerHTML(c, lang) {
 </div><div class="bot"><span>${esc(c.footer.rights)}</span><span>${c.nav.map(n => `<a href="${href(lang, n.href)}">${esc(n.label)}</a>`).join('　')}</span></div></div></footer>`;
 }
 
-function page(c, lang, path, { title, desc, body, img: ogImg }) {
+// Registration form links open in a new tab, apart from the site.
+const formTab = html => html.replace(/<a ((?:(?!target=)[^>])*?)href="\/form\//g, '<a $1target="_blank" rel="noopener" href="/form/');
+function page(c, lang, path, opts) { return formTab(pageHTML(c, lang, path, opts)); }
+function pageHTML(c, lang, path, { title, desc, body, img: ogImg }) {
   const full = title ? `${title}｜${c.site.name}` : `${c.site.name}｜${c.site.society}`;
   const zhPath = path, enPath = '/en' + path;
   return `<!doctype html><html lang="${lang === 'en' ? 'en' : 'zh-Hant'}" class="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(full)}</title><meta name="description" content="${esc(desc || c.site.desc)}">
 <link rel="alternate" hreflang="zh-Hant" href="${zhPath}"><link rel="alternate" hreflang="en" href="${enPath}">
 <meta property="og:title" content="${esc(full)}"><meta property="og:image" content="/img/${ogImg || c.home.hero.img}"><meta name="theme-color" content="#f8f5ef">
-<link rel="icon" href="/img/icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png"><link rel="icon" type="image/png" sizes="512x512" href="/img/favicon-512.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=${BUILD}">
