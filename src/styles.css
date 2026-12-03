@@ -730,3 +730,9 @@ html[lang=en] .nav-links a,html[lang=en] .nav-links button.top{padding:8px 10px;
 @media (max-width:640px){
   .slide-cta{text-align:center;white-space:nowrap}
 }
+
+/* Compact mobile announcements while keeping full posters visible. */
+@media (max-width:640px){
+  .slides{aspect-ratio:1/1}
+  .slide img{max-height:calc(100% - 100px);margin-bottom:72px}
+}
