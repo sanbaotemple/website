@@ -139,7 +139,9 @@ const zh = {
   eventInfo: Object.fromEntries(Object.entries(eventInfo).map(([k, v]) => [k, { img: v.img, fit: v.fit }])), eventFallbackImg: 'buddha-light.jpg',
   calendar, friends: friends.zh,
   nav: [
-    { label: '認識三寶寺', href: '/about/', sub: [{ label: '認識佛光山', href: 'https://www.fgs.org.tw/' }, { label: '開山祖師', href: '/founder/' }, { label: '建寺緣起', href: '/about/#temple' }, { label: '設計理念', href: '/about/#design' }, { label: '佛光山宗旨', href: '/about/#fgs' }, { label: '佛光會・青年團', href: '/about/#blia' }] },
+    { label: '認識佛光山', href: 'https://www.fgs.org.tw/' },
+    { label: '開山祖師', href: '/founder/' },
+    { label: '認識三寶寺', href: '/about/', sub: [{ label: '建寺緣起', href: '/about/#temple' }, { label: '設計理念', href: '/about/#design' }, { label: '佛光山宗旨', href: '/about/#fgs' }, { label: '佛光會・青年團', href: '/about/#blia' }] },
     { label: '空間導覽', href: '/tour/' },
     { label: '活動資訊', href: '/events/', sub: [{ label: '年度法會', href: '/events/#upcoming' }, { label: '每週共修', href: '/events/#weekly' }, { label: '戒會修持', href: '/events/#precepts' }, { label: '課程講座', href: '/events/#classes' }, { label: '社區活動', href: '/events/#community' }, { label: '寺院行事曆', href: '/events/#calendar' }] },
     { label: '人間報導', href: '/news/' },
@@ -296,7 +298,9 @@ const en = {
   eventInfo, eventFallbackImg: 'buddha-light.jpg',
   calendar, friends: friends.en,
   nav: [
-    { label: 'About', href: '/about/', sub: [{ label: 'About Fo Guang Shan', href: 'https://www.fgs.org.tw/' }, { label: 'Founder', href: '/founder/' }, { label: 'History', href: '/about/#temple' }, { label: 'Design', href: '/about/#design' }, { label: 'Fo Guang Shan', href: '/about/#fgs' }, { label: 'BLIA & Youth', href: '/about/#blia' }] },
+    { label: 'Fo Guang Shan', href: 'https://www.fgs.org.tw/' },
+    { label: 'Founder', href: '/founder/' },
+    { label: 'About', href: '/about/', sub: [{ label: 'History', href: '/about/#temple' }, { label: 'Design', href: '/about/#design' }, { label: 'Fo Guang Shan', href: '/about/#fgs' }, { label: 'BLIA & Youth', href: '/about/#blia' }] },
     { label: 'Temple tour', href: '/tour/' },
     { label: 'Events', href: '/events/', sub: [{ label: 'Annual services', href: '/events/#upcoming' }, { label: 'Weekly practice', href: '/events/#weekly' }, { label: 'Precepts', href: '/events/#precepts' }, { label: 'Classes', href: '/events/#classes' }, { label: 'Community', href: '/events/#community' }, { label: 'Calendar', href: '/events/#calendar' }] },
     { label: 'News', href: '/news/' },
