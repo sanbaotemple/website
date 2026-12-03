@@ -146,8 +146,8 @@ const ICONS = {"YouTube": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path
 function navHTML(c, lang, path) {
   const alt = lang === 'en' ? path : '/en' + path;
   const altHref = lang === 'en' ? path.replace(/^\/en/, '') || '/' : '/en' + (path === '/' ? '/' : path);
-  const items = c.nav.map(n => `<li>${n.sub ? `<a href="${href(lang, n.href)}"${path === n.href ? ' aria-current="page"' : ''}>${esc(n.label)}</a><ul class="drop">${n.sub.map(s => `<li><a href="${href(lang, s.href)}"${ext(s.href)}>${esc(s.label)}</a></li>`).join('')}</ul>` : `<a href="${href(lang, n.href)}"${path === n.href ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`}</li>`).join('');
-  const sheet = c.nav.map(n => `<li><a href="${href(lang, n.href)}">${esc(n.label)}</a>${n.sub ? `<div class="sub">${n.sub.map(s => `<a href="${href(lang, s.href)}"${ext(s.href)}>${esc(s.label)}</a>`).join('')}</div>` : ''}</li>`).join('');
+  const items = c.nav.map(n => `<li>${n.sub ? `<a href="${href(lang, n.href)}"${path === n.href ? ' aria-current="page"' : ''}>${esc(n.label)}</a><ul class="drop">${n.sub.map(s => `<li><a href="${href(lang, s.href)}"${ext(s.href)}>${esc(s.label)}</a></li>`).join('')}</ul>` : `<a href="${href(lang, n.href)}"${ext(n.href)}${path === n.href ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`}</li>`).join('');
+  const sheet = c.nav.map(n => `<li><a href="${href(lang, n.href)}"${ext(n.href)}>${esc(n.label)}</a>${n.sub ? `<div class="sub">${n.sub.map(s => `<a href="${href(lang, s.href)}"${ext(s.href)}>${esc(s.label)}</a>`).join('')}</div>` : ''}</li>`).join('');
   const switchTo = lang === 'en' ? (path === '/' ? '/' : path) : '/en' + (path === '/' ? '/' : path);
   return `<nav class="nav${path === '/' ? ' over' : ''}" id="nav" aria-label="${esc(c.ui.mainNav)}">
   <a class="brand" href="${href(lang, '/')}"><img src="/img/logo.png" alt="${esc(c.site.name)}" width="180" height="39"></a>
