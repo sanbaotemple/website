@@ -62,7 +62,7 @@
       const g = c.getContext('2d'); g.fillStyle = '#f8f5ef'; g.fillRect(0, 0, W, H);
       g.strokeStyle = '#d6ccbb'; g.lineWidth = 2; g.strokeRect(48, 48, W - 96, H - 96);
       try { await document.fonts.load('600 56px "Noto Serif TC"'); } catch {}
-      const zh = /[\u3400-\u9fff]/.test(x.text), size = zh ? 56 : 48, maxW = W - 240;
+      const zh = /[\u3400-\u9fff]/.test(x.text), size = zh ? 56 : x.text.length > 400 ? 34 : x.text.length > 280 ? 40 : 48, maxW = W - 240;
       g.fillStyle = '#1e1a15'; g.font = `600 ${size}px "Noto Serif TC", serif`; g.textBaseline = 'top';
       // Line breaking with Chinese typesetting rules (禁則): closing punctuation never starts
       // a line (it hangs at the end of the previous one); opening brackets never end a line.
@@ -81,7 +81,12 @@
       const lh = size * 1.6; let y = (H - lines.length * lh) / 2 - 60;
       g.textAlign = 'center';
       lines.forEach(l => { g.fillText(l, W / 2, y); y += lh; });
-      g.font = '400 28px Inter, "Noto Sans TC", sans-serif'; g.fillStyle = '#013220'; g.fillText(x.note || '', W / 2, y + 30);
+      // Source line: wrap inside the frame (English titles are long).
+      g.font = '400 28px Inter, "Noto Sans TC", sans-serif'; g.fillStyle = '#013220';
+      const noteLines = []; let nl = '';
+      for (const t of (x.note || '').split(/(\s+)/).filter(t => t !== '')) { if (g.measureText(nl + t).width > maxW && nl.trim()) { noteLines.push(nl.trim()); nl = t.trimStart(); } else nl += t; }
+      if (nl.trim()) noteLines.push(nl.trim());
+      noteLines.forEach((l, i) => g.fillText(l, W / 2, y + 30 + i * 40));
       // Temple calligraphy logo, centered at the foot of the card (falls back to text).
       try { const logo = new Image(); logo.src = '/img/logo.png'; await logo.decode(); const lw = 380, lh2 = lw * logo.naturalHeight / logo.naturalWidth; g.drawImage(logo, (W - lw) / 2, H - 150 - lh2 / 2, lw, lh2); }
       catch { g.fillStyle = '#5f574c'; g.font = '500 30px "Noto Serif TC", serif'; g.fillText(card.dataset.site || '', W / 2, H - 150); }
