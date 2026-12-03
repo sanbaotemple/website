@@ -298,7 +298,7 @@ const en = {
   eventInfo, eventFallbackImg: 'buddha-light.jpg',
   calendar, friends: friends.en,
   nav: [
-    { label: 'Fo Guang Shan', href: 'https://www.fgs.org.tw/' },
+    { label: 'Fo Guang Shan', href: 'https://www.fgs.org.tw/en/' },
     { label: 'Founder', href: '/founder/' },
     { label: 'About', href: '/about/', sub: [{ label: 'History', href: '/about/#temple' }, { label: 'Design', href: '/about/#design' }, { label: 'Fo Guang Shan', href: '/about/#fgs' }, { label: 'BLIA & Youth', href: '/about/#blia' }] },
     { label: 'Temple tour', href: '/tour/' },
