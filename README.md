@@ -1,35 +1,71 @@
-# 佛光山三寶寺 · Fo Guang Shan Three Treasures Temple
+# 佛光山三寶寺 · Fo Guang Shan San Bao Temple
 
-Website redesign (first version) for the Three Treasures Temple in San Francisco.
+A bilingual website for San Bao Temple in San Francisco, home of the American Buddhist Cultural Society.
+
+[Visit the website](https://sanbaotemple.org/) · [English version](https://sanbaotemple.org/en/)
+
+## Design showcase
+
+Temple photography, warm paper tones, deep green and gold accents, and Chinese serif typography create a calm, welcoming experience.
+
+### Homepage
+
+![San Bao Temple homepage with temple photography and Chinese typography](docs/screenshots/homepage.jpg)
+
+### A thoughtful 404 page
+
+![Bilingual 404 page with temple entrance photography and coordinated typography](docs/screenshots/404.jpg)
+
+## Features
+
+- Traditional Chinese and English pages.
+- Temple history, space tours, news, events, and visitor information.
+- Announcement slideshow and links to Dharma service registration.
+- Interactive scratch cards featuring sayings from Master Hsing Yun.
+- Responsive layouts and a bilingual custom 404 page.
 
 ## Run locally
 
-Requires [Node.js](https://nodejs.org/) (v18+).
+Use Node.js 18 or newer.
 
 ```bash
-npm install      # one time — installs the dev server
-npm run dev      # starts a local server and opens the site in your browser
+npm install
+npm run dev
 ```
 
-This serves the site at **http://localhost:8731/** with live-reload — save a file and
-the browser refreshes automatically. Press `Ctrl+C` to stop.
+The development server serves `dist/` at `http://localhost:8731/`. Source changes require rebuilding with `npm run build`; the server reloads when generated files change.
 
-> The page is served **as-is** (no bundling). The HTML uses `{{ … }}` placeholders that
-> are resolved in the browser by `support.js`, so it must be served verbatim — a static
-> dev server is used instead of a transforming bundler like Vite.
+## Build
+
+```bash
+npm run build
+```
+
+The static builder generates Chinese and English pages in `dist/`. Event information is fetched from the registration site during the build, with `src/forms.snapshot.js` as an offline fallback.
 
 ## Project structure
 
-| Path | What it is |
+| Path | Purpose |
 | --- | --- |
-| `index.html` | The whole site — markup, inline styles, copy (中文 + EN), and the component logic in the trailing `<script type="text/x-dc">`. |
-| `support.js` | The "DC" runtime that interprets the `{{ … }}` templating, `sc-for` loops, `<helmet>`, and event handlers. Do not edit by hand. |
-| `assets/` | Images (temple facade, Buddha, calligraphy mask, logo). |
+| `src/content.mjs` | Chinese and English content and page definitions |
+| `src/styles.css` | Shared visual design and responsive styles |
+| `src/main.js` | Browser interactions |
+| `src/news.json` | News content |
+| `src/quotes.json` | Sayings used in the scratch cards |
+| `src/forms.snapshot.js` | Cached registration and event data |
+| `public/` | Images and other static assets |
+| `scripts/build.mjs` | Static page generator |
+| `vercel.json` | Build, routing, and response-header configuration |
+| `dist/` | Generated website output |
 
-## Editing notes
+## Deployment
 
-- **Text / translations** live in the `TEXT` getter near the bottom of `index.html`
-  (`zh` and `en` blocks).
-- **Nav dropdowns** are the `sub_*` arrays in `TEXT`, rendered by the `.nav-item` /
-  `.nav-card` markup in the `<nav>`. Dropdown styling is the `.nav-drop` CSS in `<helmet>`.
-- **Hero calligraphy** turns gold on hover (`zenHover` state) and tints with scroll.
+The website is hosted on Vercel. Build with `npm run build` and publish `dist/`.
+
+GitHub automatic deployment requires the Vercel GitHub App to be authorized for `sanbaotemple/website` and connected to the Vercel project. Until that connection is complete, deploy manually from the latest `main` branch.
+
+## Contributors
+
+**[Swindar Zhou](https://github.com/swindar-zhou) is the major contributor to the website redesign and implementation.**
+
+Thank you to the temple community and everyone who contributes content, photography, and improvements.
