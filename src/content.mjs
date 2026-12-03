@@ -152,7 +152,7 @@ const zh = {
     hero: { img: 'facade-hero.jpg', pos: '50% 72%', alt: '三寶寺外觀', title: '佛光山三寶寺', sub: 'American Buddhist Cultural Society', cta1: { label: '近期法會', href: '/events/' }, cta2: { label: '參訪資訊', href: '/contact/' } },
     sections: [
       { kind: 'welcome', title: '三寶寺歡迎您', body: '佛光山三寶寺自 1987 年在舊金山弘法，1991 年於 Van Ness 大道落成。重建後的新道場於 2026 年元旦重新開放，設有大雄寶殿、禪堂、佛光書局、展覽空間與教室。\n\n秉承星雲大師「人間佛教」的理念，以文化弘揚佛法，以教育培養人才，以慈善福利社會，以共修淨化人心。', link: { label: '建寺緣起', href: '/about/' }, tiles: [
-        { label: '最新公告', href: '#notice', img: 'poster-amitabha.jpg' },
+        { label: '最新公告', href: '#notice', img: 'notice-buddha.png' },
         { label: '近期法會', href: '/events/#upcoming', img: 'poster-amitabha.jpg', fit: true },
         { label: '空間導覽', href: '/tour/', img: 'courtyard.jpg' },
         { label: '人間報導', href: '/news/', img: 'lanterns-dining.jpg' },
@@ -175,7 +175,7 @@ const zh = {
       { kind: 'news', title: '人間報導', limit: 6, more: { label: '全部報導', href: '/news/' } },
       { kind: 'marquee', title: '空間導覽', lede: '大雄寶殿、禪堂、庭園、書局與屋頂觀音。', more: { label: '空間導覽', href: '/tour/' }, items: ['courtyard.jpg', 'shrine-hall.jpg', 'skylight-stair.jpg', 'guanyin-upper.jpg', 'bookstore.jpg', 'rooftop-guanyin.jpg', 'buddha-bronze.jpg', 'zen-wall.jpg', 'courtyard-garden.jpg', 'exhibition.jpg', 'buddha-wood.jpg', 'facade-sky.jpg'] },
       { kind: 'band', img: 'master-seated.jpg', alt: '星雲大師', quote: '心中有佛，所見皆佛。', who: '佛光山開山祖師　星雲大師（1927–2023）', body: '一生推動「人間佛教」，以文化、教育、慈善、共修弘法利生。', link: { label: '認識星雲大師', href: '/founder/' } },
-      { kind: 'scratch', title: '刮一刮，得一句法語', lede: '用手指或滑鼠刮開金箔，收下今天的一句星雲法語，也可以儲存下來。', again: '再刮一張', hint: '刮開這裡', revealLabel: '直接顯示法語', link: { label: '星雲大師全集', href: 'https://books.masterhsingyun.org/article/articlelist' } },
+      { kind: 'scratch', title: '刮一刮，得一句法語', again: '再刮一張', hint: '刮開這裡', revealLabel: '直接顯示法語', link: { label: '星雲大師全集', href: 'https://books.masterhsingyun.org/article/articlelist' } },
       { kind: 'cta', img: 'shrine-render.jpg', title: '法會登記', lede: '各場法會於法會前兩個月開放線上登記，可填寫芳名、功德項目並回報交易編號。', actions: [{ label: '線上登記', href: FORM_URL + '/' }] },
       { kind: 'faq', title: '參訪資訊', lede: '第一次來？這些是常見問題。', items: [
         { q: '開放時間？', a: '週二至週日 10:00 – 16:00，週一休息。法會日依行事曆為準。', href: '/events/#calendar', link: '寺院行事曆' },
@@ -311,7 +311,7 @@ const en = {
     hero: { img: 'facade-hero.jpg', pos: '50% 72%', alt: 'Fo Guang Shan San Bao Temple facade', title: ['Fo Guang Shan San Bao Temple', 'American Buddhist Cultural Society'], small: true, sub: '', cta1: { label: 'Upcoming services', href: '/events/' }, cta2: { label: 'Plan a visit', href: '/contact/' } },
     sections: [
       { kind: 'welcome', title: 'Welcome', body: 'San Bao Temple has served San Francisco since 1987 and has stood on Van Ness Avenue since 1991. Rebuilt from the ground up, the new temple reopened on New Year\'s Day 2026 with a main shrine, meditation hall, bookstore, exhibition space and classrooms.\n\nFollowing Venerable Master Hsing Yun\'s Humanistic Buddhism, we share the Dharma through culture, education, charity and practice together.', link: { label: 'Our history', href: '/about/' }, tiles: [
-        { label: 'Announcements', href: '#notice', img: 'poster-amitabha.jpg' },
+        { label: 'Announcements', href: '#notice', img: 'notice-buddha.png' },
         { label: 'Services', href: '/events/#upcoming', img: 'poster-amitabha.jpg', fit: true },
         { label: 'Temple tour', href: '/tour/', img: 'courtyard.jpg' },
         { label: 'News', href: '/news/', img: 'lanterns-dining.jpg' },
@@ -334,7 +334,7 @@ const en = {
       { kind: 'news', title: 'News', lede: 'Stories are published in Chinese.', limit: 6, more: { label: 'All stories', href: '/news/' } },
       { kind: 'marquee', title: 'Temple tour', lede: 'Shrine hall, meditation hall, courtyard, bookstore and the rooftop Guanyin.', more: { label: 'Temple tour', href: '/tour/' }, items: ['courtyard.jpg', 'shrine-hall.jpg', 'skylight-stair.jpg', 'guanyin-upper.jpg', 'bookstore.jpg', 'rooftop-guanyin.jpg', 'buddha-bronze.jpg', 'zen-wall.jpg', 'courtyard-garden.jpg', 'exhibition.jpg', 'buddha-wood.jpg', 'facade-sky.jpg'] },
       { kind: 'band', img: 'master-seated.jpg', alt: 'Venerable Master Hsing Yun', quote: 'When the Buddha is in your heart, everything you see is the Buddha.', who: 'Venerable Master Hsing Yun · 1927–2023', link: { label: 'About the founder', href: '/founder/' } },
-      { kind: 'scratch', title: 'Scratch for a saying', lede: 'Scratch away the gold foil to reveal today\'s words, and save it if you like.', again: 'Another one', hint: 'Scratch here', revealLabel: 'Show the saying', link: { label: 'Complete Works of Master Hsing Yun', href: 'https://books.masterhsingyun.org/article/articlelist' } },
+      { kind: 'scratch', title: 'Scratch for a saying', again: 'Another one', hint: 'Scratch here', revealLabel: 'Show the saying', link: { label: 'Complete Works of Master Hsing Yun', href: 'https://books.masterhsingyun.org/article/articlelist' } },
       { kind: 'cta', img: 'shrine-render.jpg', title: 'Register for a service', lede: 'Online registration opens two months before each Dharma service.', actions: [{ label: 'Register online', href: FORM_URL + '/' }] },
       { kind: 'faq', title: 'Plan a visit', lede: 'First time here? Start with these.', items: [
         { q: 'When is the temple open?', a: 'Tuesday – Sunday, 10 AM – 4 PM. Closed Mondays. Service days follow the calendar.', href: '/events/#calendar', link: 'Temple calendar' },
