@@ -699,3 +699,7 @@ html[lang=en] .hero-a .display{letter-spacing:-.01em;font-size:clamp(40px,6vw,84
 /* Dropdown keeps dark text even when the nav sits transparent over the hero */
 .nav.over:not(.is-stuck) .nav-links .drop a{color:var(--ink)}
 .nav.over:not(.is-stuck) .nav-links .drop a:hover,.nav-links .drop a:hover{color:var(--night);background:rgba(30,26,21,.06)}
+/* founder hero: show the original photo uncropped (佛光山 gate sign visible) */
+.fh-photo:has(img[src*="master-gate"]){width:min(640px,100%);aspect-ratio:auto}
+.fh-photo:has(img[src*="master-gate"]) .disc{display:none}
+.fh-photo img[src*="master-gate"]{height:auto;aspect-ratio:1400/1267;object-fit:contain;border-radius:14px 14px 0 0}
