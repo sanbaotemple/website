@@ -703,3 +703,10 @@ html[lang=en] .hero-a .display{letter-spacing:-.01em;font-size:clamp(40px,6vw,84
 .fh-photo:has(img[src*="master-gate"]){width:min(640px,100%);aspect-ratio:auto}
 .fh-photo:has(img[src*="master-gate"]) .disc{display:none}
 .fh-photo img[src*="master-gate"]{height:auto;aspect-ratio:1400/1267;object-fit:contain;border-radius:14px 14px 0 0}
+/* EN nav: longer labels — tighter links, wider pill, menu button sooner */
+html[lang=en] .nav{width:min(1320px,calc(100% - 24px))}
+html[lang=en] .nav-links a,html[lang=en] .nav-links button.top{padding:8px 10px;font-size:15px}
+@media (max-width:1300px){
+  html[lang=en] .nav-links,html[lang=en] .nav-tools .lang,html[lang=en] .nav-tools .btn-ghost{display:none}
+  html[lang=en] .menu-btn{display:inline-flex}
+}
