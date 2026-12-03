@@ -222,3 +222,16 @@ for (const lang of ['zh', 'en']) {
   }
 }
 console.log(`Built ${n} pages → dist/ (events from ${existsSync(new URL('src/forms.snapshot.js', ROOT)) ? 'registration site' : '?'})`);
+
+// Vercel serves this document with HTTP 404 for unmatched static routes.
+const missingCopy = {
+  zh: { title: '且停一步，再尋方向', subtitle: 'Pause a moment. Find your way.', body: '這一頁暫時無法尋得。不妨回到首頁，從容再出發。', home: '回到首頁', events: '查看活動', alt: '佛光山三寶寺入口' },
+  en: { title: 'Pause a moment. Find your way.', subtitle: '且停一步，再尋方向。', body: 'This page could not be found. Return home, and continue at your own pace.', home: 'Return home', events: 'Explore events', alt: 'San Bao Temple entrance' },
+};
+for (const lang of ['zh', 'en']) {
+  const t = missingCopy[lang];
+  const body = `<section class="not-found wrap"><div class="not-found-copy"><p class="eyebrow">404 · PAGE NOT FOUND</p><h1>${esc(t.title)}</h1><p class="not-found-subtitle" lang="${lang === 'zh' ? 'en' : 'zh-Hant'}">${esc(t.subtitle)}</p><p class="lede">${esc(t.body)}</p><div class="actions"><a class="btn btn-ink" href="${href(lang, '/')}">${esc(t.home)}</a><a class="btn btn-ghost" href="${href(lang, '/events/')}">${esc(t.events)}</a></div></div><figure class="not-found-image">${img('404-temple-entrance.png', t.alt, '', true)}</figure></section>`;
+  const html = page(content[lang], lang, '/404.html', { title: '404', body }).replace('<head>', '<head><meta name="robots" content="noindex">');
+  await writeFile(out(lang === 'en' ? 'en/404.html' : '404.html'), html);
+}
+console.log('Built bilingual 404 pages');
