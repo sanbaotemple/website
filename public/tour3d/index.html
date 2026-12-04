@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>道場 3D 導覽</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 科技、俐落，但有溫度
+   IDEA: 同一棟建築，四種呈現方式並排挑選
+   PICTURE: 全寬 3D 畫面，上方切換風格
+   COLOUR and TYPE: 每種風格自帶配色；Noto Sans TC + Noto Serif TC 空間名
+   LAYOUT: 標題 → 風格切換 → 大畫面 → 風格說明 */
+:root{color-scheme:light dark;--bg:light-dark(#f2eee8,#16130f);--ink:light-dark(#2f2720,#efe6d8);--mut:light-dark(#7c6e60,#b0a190);--acc:#d98a2b;--card:light-dark(#fbf8f3,#211c17);--line:light-dark(#ddd2c2,#3a3128)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,36px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(28px,4vw,40px)/1.1 "Noto Sans TC",sans-serif;margin:0 0 6px;letter-spacing:.06em}
+.sub{color:var(--mut);margin:0 0 14px}
+.styles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.sty{min-height:64px;text-align:left;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit;display:flex;gap:10px;align-items:center}
+.sty i{flex:none;width:28px;height:28px;border-radius:6px;border:1px solid rgba(0,0,0,.15)}
+.sty b{display:block;font-weight:700;font-size:16px}.sty small{display:block;color:var(--mut);font-size:13px;line-height:1.3}
+.sty[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.fig{position:relative;height:min(74vh,720px);min-height:440px;border-radius:14px;overflow:hidden;touch-action:none;transition:background .4s}
+.fig canvas{cursor:grab;position:absolute;inset:0;width:100%;height:100%;display:block}
+.tag{position:absolute;left:0;top:0;white-space:nowrap;cursor:pointer;border:0;background:none;padding:0;font:inherit}
+.tag .lb{display:block;padding:6px 14px;font:600 15px "Noto Serif TC",serif;letter-spacing:.16em}
+.tag .stem{display:block;width:1px;height:20px;margin:0 auto}
+.tag.street,.tag.fl{transform-origin:center}
+.tag.street{pointer-events:none}.tag.street .lb{font:500 12px "Noto Sans TC",sans-serif;letter-spacing:.24em;padding:0}.tag.street .stem,.tag.fl .stem{display:none}
+.tag.fl{cursor:pointer}.tag.fl .lb{font:500 14px "Noto Sans TC",sans-serif;letter-spacing:.12em;padding:4px 12px}
+/* 標籤樣式 × 4 */
+.fig[data-s=line] .tag .lb{background:#fff;color:#2b231d;border:1px solid #2b231d}.fig[data-s=line] .tag .stem{background:#2b231d}
+.fig[data-s=line] .tag:hover .lb{background:#2b231d;color:#fff}.fig[data-s=line] .tag.street .lb{background:none;border:0;color:#9b8d7e}
+.fig[data-s=line] .tag.fl{cursor:pointer}.fig[data-s=line] .tag.fl .lb{background:#fff;border:1px solid #2b231d}.fig[data-s=line] .tag.fl.on .lb{background:#2b231d;color:#fff}.fig[data-s=line] .tag.fl.dim .lb{color:#a99c8e;border-color:#cfc5b8}
+.fig[data-s=night] .tag .lb{background:rgba(24,19,15,.85);color:#ffd9a6;border:1px solid #e3953b;box-shadow:0 0 18px rgba(227,149,59,.35)}.fig[data-s=night] .tag .stem{background:#e3953b}
+.fig[data-s=night] .tag:hover .lb{background:#e3953b;color:#1a140f}.fig[data-s=night] .tag.street .lb{background:none;border:0;box-shadow:none;color:#7d6a56}
+.fig[data-s=night] .tag.fl .lb{box-shadow:none;border-color:#6b5640;color:#e9d3b4}.fig[data-s=night] .tag.fl.dim .lb{color:#6b5a48;border-color:#3b3026}
+.fig[data-s=glass] .tag .lb{background:linear-gradient(180deg,rgba(250,242,228,.9),rgba(240,228,206,.82));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#24493d;border:1px solid rgba(58,122,98,.55);border-radius:999px;box-shadow:0 0 0 3px rgba(90,170,138,.12),0 0 18px rgba(70,160,125,.38),0 6px 18px rgba(60,90,70,.14),inset 0 1px 0 rgba(255,255,255,.8);text-shadow:0 0 8px rgba(120,200,165,.35)}.fig[data-s=glass] .tag .stem{background:linear-gradient(#3a7a62,rgba(58,122,98,0));box-shadow:0 0 6px rgba(70,160,125,.6)}
+.fig[data-s=glass] .tag:hover .lb{background:#24493d;color:#f6ead2;box-shadow:0 0 0 3px rgba(90,170,138,.2),0 0 26px rgba(70,160,125,.6)}.fig[data-s=glass] .tag.street .lb{background:none;border:0;box-shadow:none;backdrop-filter:none;color:#9a8e82}
+.fig[data-s=glass] .tag.fl.dim .lb{color:#5c7a6e;background:rgba(245,234,214,.6);box-shadow:0 0 10px rgba(70,160,125,.15);text-shadow:none}.fig[data-s=glass] .tag.fl.on .lb{background:linear-gradient(180deg,#2e5b4c,#1f4237);color:#f6ead2;border-color:#2e5b4c;text-shadow:none;box-shadow:0 0 0 3px rgba(90,170,138,.18),0 0 22px rgba(70,160,125,.55)}
+.fig[data-s=block] .tag .lb{background:#b5562f;color:#fff;border-radius:6px;box-shadow:0 3px 0 #7d3a1f}.fig[data-s=block] .tag .stem{background:#7d3a1f;width:2px}
+.fig[data-s=block] .tag:hover .lb{background:#c9683f}.fig[data-s=block] .tag.street .lb{background:none;box-shadow:none;color:#8f7f6c}
+.fig[data-s=block] .tag.fl .lb{background:#3d342b;box-shadow:none}.fig[data-s=block] .tag.fl.dim .lb{background:#cfc4b3;color:#6e6255}
+.tag:focus-visible,.btn:focus-visible,.sty:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ctl{position:absolute;right:12px;top:12px;display:flex;gap:8px}
+.btn{min-height:44px;padding:0 14px;border-radius:8px;border:0;background:rgba(255,255,255,.88);color:#2f2720;font:500 14px "Noto Sans TC",sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.btn.back{display:none}.btn.back.on{display:block}
+.info{position:absolute;left:12px;bottom:12px;max-width:min(340px,calc(100% - 24px));background:rgba(255,255,255,.94);color:#2f2720;border-radius:10px;padding:12px 16px;display:none;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+.info.on{display:block}.info h3{margin:0 0 4px;font:600 19px "Noto Serif TC",serif;letter-spacing:.12em}.info p{margin:0;font-size:15px}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:#7c6e60}
+.pals{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.pals span{font-size:14px;color:var(--mut);margin-right:4px}.pal{min-height:40px;display:flex;align-items:center;gap:8px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px 'Noto Sans TC',sans-serif;cursor:pointer}.pal i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}.pal[aria-pressed=true]{border-color:#2f3440;box-shadow:0 0 0 1px #2f3440 inset}
+.tag.atr{pointer-events:none}.tag.atr .lb{background:rgba(255,255,255,.55)!important;border:1px dashed #6b86a3!important;color:#3b5d80!important;font:500 12px 'Noto Sans TC',sans-serif!important;letter-spacing:.2em!important;padding:2px 10px!important;box-shadow:none!important}.tag.atr .stem{display:none}
+
+/* 名牌樣式 A／B／C */
+.fig[data-t] .tag .lb{text-shadow:none!important;backdrop-filter:none;-webkit-backdrop-filter:none;font-weight:500;letter-spacing:.22em}
+.fig[data-t=a] .tag .lb{background:#1e3a32;color:#efe3cc;border:1px solid rgba(201,174,120,.75);border-radius:3px;box-shadow:0 0 0 3px rgba(30,58,50,.06),0 0 16px rgba(201,174,120,.22),0 8px 18px rgba(20,30,25,.18);padding:6px 16px}
+.fig[data-t=a] .tag .stem{background:linear-gradient(rgba(201,174,120,.9),rgba(201,174,120,0));box-shadow:none;width:1px}
+.fig[data-t=a] .tag:hover .lb{background:#244a3f;color:#fff6e6;box-shadow:0 0 0 3px rgba(30,58,50,.08),0 0 22px rgba(201,174,120,.35),0 8px 18px rgba(20,30,25,.2)}
+.fig[data-t=a] .tag.fl .lb{background:rgba(243,234,217,.9);color:#1e3a32;border-color:rgba(30,58,50,.25);box-shadow:none}
+.fig[data-t=a] .tag.fl.on .lb{background:#1e3a32;color:#efe3cc;border-color:rgba(201,174,120,.75);box-shadow:0 0 14px rgba(201,174,120,.2)}
+.fig[data-t=b] .tag .lb{background:#f4ecdc;color:#1e3a32;border:1px solid rgba(30,58,50,.32);border-radius:2px;box-shadow:0 10px 26px rgba(30,58,50,.12);padding:6px 16px 6px 26px;position:relative}
+.fig[data-t=b] .tag .lb::before{content:"";position:absolute;left:11px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#3c7a64;box-shadow:0 0 0 3px rgba(60,122,100,.15),0 0 10px rgba(60,122,100,.6)}
+.fig[data-t=b] .tag .stem{background:rgba(30,58,50,.45);box-shadow:none;width:1px}
+.fig[data-t=b] .tag:hover .lb{background:#1e3a32;color:#f4ecdc}
+.fig[data-t=b] .tag.fl .lb{padding:4px 12px;background:#f4ecdc;box-shadow:none}.fig[data-t=b] .tag.fl .lb::before{display:none}
+.fig[data-t=b] .tag.fl.on .lb{background:#1e3a32;color:#f4ecdc;border-color:#1e3a32}
+.fig[data-t=c] .tag .lb{background:rgba(247,240,228,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#1e3a32;border:1px solid rgba(201,174,120,.55);border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 28px rgba(60,122,100,.16),0 6px 16px rgba(30,40,35,.08);padding:6px 18px}
+.fig[data-t=c] .tag .stem{background:linear-gradient(rgba(60,122,100,.55),rgba(60,122,100,0));box-shadow:none;width:1px}
+.fig[data-t=c] .tag:hover .lb{background:rgba(255,250,240,.92);box-shadow:inset 0 1px 0 #fff,0 0 34px rgba(60,122,100,.26),0 6px 16px rgba(30,40,35,.1)}
+.fig[data-t=c] .tag.fl .lb{box-shadow:none}
+.fig[data-t=c] .tag.fl.on .lb{background:rgba(30,58,50,.88);color:#f3e8d2;border-color:rgba(201,174,120,.6)}
+.fig[data-t] .tag.fl.dim .lb{opacity:.85}
+.fig[data-t] .tag.street .lb{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;color:#9a958d!important;letter-spacing:.24em}
+.fig[data-t] .tag.street .lb::before{display:none}
+.fig[data-t=d] .tag .lb{background:#1e3a32;color:#efe3cc;border:1px solid rgba(201,174,120,.7);border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 18px rgba(201,174,120,.18),0 6px 16px rgba(20,30,25,.16);padding:6px 18px}
+.fig[data-t=d] .tag .stem{background:linear-gradient(rgba(201,174,120,.85),rgba(201,174,120,0));box-shadow:none;width:1px}
+.fig[data-t=d] .tag:hover .lb{background:#244a3f;color:#fff6e6;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 24px rgba(201,174,120,.3),0 6px 16px rgba(20,30,25,.18)}
+.fig[data-t=d] .tag.fl .lb{background:rgba(243,234,217,.92);color:#1e3a32;border-color:rgba(30,58,50,.22);box-shadow:none}
+.fig[data-t=d] .tag.fl.on .lb{background:#1e3a32;color:#efe3cc;border-color:rgba(201,174,120,.7);box-shadow:0 0 14px rgba(201,174,120,.2)}
+.tsel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.tsel span{font-size:14px;color:var(--mut);margin-right:4px}
+.tbtn{min-height:44px;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px 'Noto Sans TC',sans-serif;cursor:pointer}
+.tbtn i{font-style:normal;font-size:12px;letter-spacing:.18em;padding:3px 10px}
+.tbtn[aria-pressed=true]{border-color:#1e3a32;box-shadow:0 0 0 1px #1e3a32 inset}
+
+/* 介紹面板 */
+.zp{position:absolute;z-index:5;display:none;color:#2a2a30;font:15px/1.6 "Noto Sans TC",sans-serif}
+.zp.on{display:flex}
+.zp-media{position:relative;overflow:hidden;flex:none}
+.zp-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.zp-track::-webkit-scrollbar{display:none}
+.ph{flex:0 0 100%;scroll-snap-align:start;position:relative;min-width:0}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.zp.single .zp-nav,.zp.single .zp-dots{display:none}
+.ph span{position:absolute;left:12px;bottom:10px;font-size:12px;letter-spacing:.12em;color:rgba(255,255,255,.92);background:rgba(30,40,38,.35);padding:2px 8px;border-radius:999px}
+.zp-nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#1e3a32;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.zp-nav.prev{left:10px}.zp-nav.next{right:10px}
+.zp-dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.zp-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55)}.zp-dots i.on{background:#fff;width:16px;border-radius:3px}
+.zp-body{min-width:0}
+.zp-body small{display:block;color:#8a7350;letter-spacing:.2em;font-size:12px}
+.zp-body h3{margin:2px 0 6px;font:600 22px "Noto Serif TC",serif;letter-spacing:.14em;color:#1e3a32}
+.zp-body p{margin:0 0 10px}
+.zp-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:14px}
+.zp-dl dt{color:#8a8f99}.zp-dl dd{margin:0}
+.zp-more{display:none;margin-top:8px;border:0;background:none;color:#1e3a32;font:600 14px "Noto Sans TC",sans-serif;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.zp-x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#1e3a32;font-size:22px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+/* A 側邊抽屜 */
+.zp[data-m=a]{top:0;right:0;bottom:0;width:min(380px,88%);flex-direction:column;background:rgba(251,249,245,.97);border-left:1px solid #e3ddd2;box-shadow:-10px 0 30px rgba(30,40,38,.12);animation:zpA .45s ease}
+.zp[data-m=a] .zp-media{height:46%}.zp[data-m=a] .zp-body{padding:18px 22px;overflow:auto}
+@keyframes zpA{from{transform:translateX(30px);opacity:0}}
+/* B 底部卡片 */
+.zp[data-m=b]{left:12px;right:12px;bottom:12px;height:min(240px,42%);background:rgba(251,249,245,.97);border-radius:14px;overflow:hidden;box-shadow:0 12px 34px rgba(30,40,38,.18);animation:zpB .45s ease}
+.zp[data-m=b] .zp-media{width:48%}.zp[data-m=b] .zp-body{padding:16px 54px 16px 22px;overflow:auto}
+@keyframes zpB{from{transform:translateY(24px);opacity:0}}
+/* C 名牌旁浮動卡 */
+.zp[data-m=c]{left:0;top:0;will-change:transform;width:290px;flex-direction:column;background:rgba(251,249,245,.97);border-radius:12px;overflow:hidden;box-shadow:0 14px 34px rgba(30,40,38,.2);border:1px solid rgba(201,174,120,.5);animation:zpC .35s ease}
+.zp[data-m=c] .zp-media{height:150px}.zp[data-m=c] .zp-body{padding:12px 16px 14px}
+.zp[data-m=c] .zp-body h3{font-size:18px}.zp[data-m=c] .zp-x{width:32px;height:32px;font-size:18px;top:8px;right:8px}
+.zp[data-m=c]:not(.open) .zp-dl{display:none}.zp[data-m=c]:not(.open) .zp-body p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.zp[data-m=c] .zp-more{display:inline-block}
+@keyframes zpC{from{opacity:0}}
+.zp[data-m=c] .zp-media,.zp[data-m=c] .zp-body{animation:zpC2 .4s ease}@keyframes zpC2{from{opacity:0;transform:translateY(6px)}}
+/* D 全螢幕沉浸 */
+.zp[data-m=d]{inset:0;background:#1d2422;animation:zpD .5s ease}
+.zp[data-m=d] .zp-media{position:absolute;inset:0}
+.zp[data-m=d] .zp-body{position:absolute;left:20px;bottom:20px;max-width:min(460px,calc(100% - 40px));padding:18px 22px;border-radius:14px;background:rgba(251,249,245,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.zp[data-m=d] .zp-dots{bottom:auto;top:16px}
+@keyframes zpD{from{opacity:0}}
+.zp[data-m=d] .ph span{bottom:auto;top:14px;left:16px}
+@media(max-width:600px){.zp[data-m=b]{flex-direction:column;height:62%}.zp[data-m=b] .zp-media{width:100%;height:45%}.zp[data-m=c]{width:min(290px,calc(100% - 24px))}}
+.msel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.msel span{font-size:14px;color:var(--mut);margin-right:4px}
+.mbtn{min-height:44px;display:flex;align-items:center;gap:8px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px 'Noto Sans TC',sans-serif;cursor:pointer}
+.mbtn b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#efe3cc;color:#1e3a32;font-size:12px}
+.mbtn[aria-pressed=true]{border-color:#1e3a32;box-shadow:0 0 0 1px #1e3a32 inset}.mbtn[aria-pressed=true] b{background:#1e3a32;color:#efe3cc}
+html[lang=en] .fig .tag .lb{letter-spacing:.05em!important;font-family:'Noto Sans TC',sans-serif!important}html[lang=en] .zp-body h3{letter-spacing:.02em;font-family:'Noto Serif TC',Georgia,serif}html[lang=en] .zp-body small{letter-spacing:.08em}
+html.embed body{background:transparent}html.embed .band{padding:0}html.embed .wrap{max-width:none}html.embed h1,html.embed .sub,html.embed .note{display:none}html.embed .fig{height:100vh;min-height:0;border-radius:0;border:0}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+@media(max-width:760px){.styles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ctl{top:auto;bottom:12px}.info{bottom:68px}.tag .lb{font-size:13px;padding:4px 10px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<script>(function(){var e=false;try{e=window.self!==window.top}catch(x){e=true}if(e||/embed/.test(location.hash))document.documentElement.classList.add('embed')})()</script>
+<body>
+<div class="band"><div class="wrap">
+  <h1 id="hT">道場 3D 導覽</h1>
+  <p class="sub" id="hS">拖曳 360° 旋轉整棟建築。點樓層進入該層，點地點拉近，再點一下回到整層。</p>
+  <div class="fig" id="fig" data-s="glass" data-t="d">
+    <div class="load" id="load">模型載入中…</div>
+    <div class="ctl"><button class="btn back" id="back">← 返回整層</button><button class="btn" id="lang" aria-label="Switch language">EN</button><button class="btn" id="spin">暫停旋轉</button></div>
+    <div class="info" id="info"><h3 id="it"></h3><p id="ip"></p></div>
+    <div class="zp" id="zp" data-m="c" aria-live="polite">
+      <div class="zp-media"><div class="zp-track" id="zpTrack"></div>
+        <button class="zp-nav prev" id="zpPrev" aria-label="上一張">‹</button><button class="zp-nav next" id="zpNext" aria-label="下一張">›</button>
+        <div class="zp-dots" id="zpDots"></div></div>
+      <div class="zp-body"><small id="zpFl"></small><h3 id="zpT"></h3><p id="zpD"></p>
+        <dl class="zp-dl" id="zpDl"></dl><button class="zp-more" id="zpMore">看更多</button></div>
+      <button class="zp-x" id="zpX" aria-label="關閉">×</button>
+    </div>
+  </div>
+  
+  
+  <p class="note" id="hN">一、二、三樓依實際平面圖建模，比例為目測估算。</p>
+</div></div>
+<script type="module">
+{
+const THREE = await import('three');
+const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+const fig=document.getElementById('fig');document.getElementById('load').remove();
+const S=20,U=27;
+// 東西向：西側非活動 160.5"、活動 405"、東側非活動 143"，總寬 708.5"
+const AX=[[290,0],[415,160.5],[705,565.5],[815,708.5]];
+// 南北向（由北起算）：北側非活動 243 5/8"+46 3/4"、中島北→非活動 54 1/8"、中島 47 1/2"、天井北→中島南 835 9/16"、天井 187 1/2"、天井南→南牆 789 13/16"
+const NB=243.625+46.75,LEN=NB+54.125+47.5+835.5625+187.5+789.8125;
+const AY=[[228,0],[375,NB],[428,NB+54.125],[450,NB+54.125+47.5],[890,NB+54.125+47.5+835.5625],[1000,NB+54.125+47.5+835.5625+187.5],[1362,LEN]];
+const pw=(T,v)=>{let i=0;if(v<=T[0][0])i=0;else if(v>=T[T.length-1][0])i=T.length-2;else while(v>T[i+1][0])i++;const[a,b]=[T[i],T[i+1]];return a[1]+(v-a[0])*(b[1]-a[1])/(b[0]-a[0])};
+const X=px=>(pw(AX,px)-708.5/2)/U,Z=py=>(pw(AY,py)-LEN/2)/U;
+const PX=inch=>pw(AX.map(([a,b])=>[b,a]),inch),PY=inch=>pw(AY.map(([a,b])=>[b,a]),inch);
+// 天井：東西 270 1/4"（置中於活動範圍），南北 187 1/2"
+const ATR_W=270.25,ATR_C=351;
+// 成佛大道：寬 78 7/16"、長 481 15/16"，靠東牆
+const ST_W=78.4375,ST_L=481.9375,ST_C=1409;
+const STR=[PX(708.5-ST_W),PY(ST_C-ST_L/2),815,PY(ST_C+ST_L/2)];
+const FH=144/U,FY=[0,FH,FH*2],OUT=[290,228,815,1362];
+const m2=(x,y)=>[290+(x-305)*.755,228+(y-430)*.777];
+const R2=(x0,y0,x1,y1)=>[...m2(x0,y0),...m2(x1,y1)];
+const m3=(x,y)=>[290+(x-452)*.786,228+(y-452)*.805];
+const R3=(x0,y0,x1,y1)=>[...m3(x0,y0),...m3(x1,y1)];
+const FL_EN=['1F','2F','3F'];
+let LANG='zh';try{LANG=localStorage.getItem('tourLang')||'zh'}catch(e){}
+if(/(^|[#&])en\b/.test(location.hash))LANG='en';if(/(^|[#&])zh\b/.test(location.hash))LANG='zh';if(window.TOUR_LANG)LANG=window.TOUR_LANG;
+const nm=z=>LANG==='en'&&z.en?z.en:z.n, ds=z=>LANG==='en'&&z.te?z.te:z.t, fn=i=>i<0?(LANG==='en'?'1750 Van Ness Ave':'Van Ness Ave 1750 號'):(LANG==='en'?FL_EN[i]:FLOORS[i].name);
+const UI={zh:{title:'道場 3D 導覽',sub:'拖曳 360° 旋轉整棟建築。點樓層進入該層，點地點拉近，再點一下回到整層。',note:'一、二、三樓依實際平面圖建模，比例為目測估算。',more:'看更多',pause:'暫停旋轉',auto:'自動旋轉',back:'← 返回整棟',floorHint:'。點地點可以拉近，再點一次樓層回到整棟。',sep:'・',fl:'樓層',hrs:'開放時間',notes:'參訪須知',tbd:'待補',photo:'照片',demo:'示意',btn:'EN'},
+ en:{title:'Temple 3D Tour',sub:'Drag to rotate the building 360°. Tap a floor to enter it, tap a location to zoom in, and tap again to return to the floor.',note:'All three floors are modeled from the actual floor plans; proportions are estimated.',more:'More',pause:'Pause',auto:'Auto-rotate',back:'← Back to building',floorHint:'. Tap a location to zoom in; tap the floor again to see the whole building.',sep:' · ',fl:'Floor',hrs:'Hours',notes:'Visitor notes',tbd:'To be added',photo:'Photo',demo:'sample',btn:'中文'}};
+const ui=k=>UI[LANG][k];
+const ATR=[PX(ATR_C-ATR_W/2),890,PX(ATR_C+ATR_W/2),1000];
+const FLOORS=[
+ {name:'一樓',
+  wood:[[290,830,815,1362,0],[290,228,815,830,1]],
+  grey:[[290,228,470,372],[470,228,810,375],[690,375,810,790],[290,372,415,800],[290,870,420,1110],[710,1165,815,1355],[290,1170,406,1362],[472,428,638,450]],merge:true,
+  rooms:[],
+  zones:[{n:'佛光書局',lab:[575,1240],dir:1,t:'從 Van Ness Avenue 大門進來就是佛光書局。陳列佛教經典、星雲大師著作與文創結緣品，歡迎隨喜翻閱。'},
+         {n:'齋堂',lab:[555,610],dir:-1,t:'往 Polk St 方向走到底就是齋堂，也就是道場的餐廳。過堂用齋時請止語，惜福不浪費。'},
+         {n:'成佛大道',lab:[(STR[0]+STR[2])/2,(STR[1]+STR[3])/2],dir:1,stair:STR,t:'通往二樓大雄寶殿的樓梯。拾級而上，一步一步走向成佛之道。'},
+         {n:'展覽區',lab:[(415+STR[0])/2,(1000+STR[3])/2],dir:1,t:'天井南側到成佛大道樓梯口之間的展覽空間，展出佛教藝術與道場活動。'}]},
+ {name:'二樓',
+  wood:[],stone:[],
+  grey:[R2(320,440,555,550),R2(325,1080,405,1155),R2(800,1010,910,1155),R2(365,1615,475,1795),[705,862,815,1105],
+        R2(555,465,835,550),R2(405,1005,540,1160),R2(330,1270,470,1535),R2(305,440,350,1270),R2(955,440,1000,1345),R2(835,440,955,555)],
+  rooms:[R2(350,555,955,1005),R2(655,1010,800,1155),R2(550,1270,760,1535),R2(475,1620,861,1890),R2(861,1620,975,1890)],
+  zones:[{n:'大雄寶殿',lab:[...m2(652,780)],dir:-1,t:'道場主殿，供奉本師釋迦牟尼佛。每日早晚課與各項法會在此舉行，入殿請合掌問訊。'},
+         {n:'服務台',lab:[...m2(727,1082)],dir:-1,t:'二樓服務台，法會登記、詢問與引導都可以到這裡。'},
+         {n:'兒童教室',lab:[...m2(655,1402)],dir:1,t:'兒童班與親子活動使用的教室。'},
+         {n:'教室',lab:[...m2(668,1755)],dir:1,t:'課程、讀書會與各項培訓使用的教室。'},
+         {n:'圖書館',lab:[...m2(918,1755)],dir:1,t:'佛學藏書與期刊，可在館內閱讀或登記借閱，請保持安靜。'}]},
+ {name:'三樓',
+  wood:[[...R3(490,842,965,1015),0],[...R3(600,1600,1000,1850),1]],
+  stone:[R3(470,1230,1000,1600)],
+  plain:[R3(470,1150,1000,1230)],
+  grey:[R3(1000,460,1115,1850),R3(690,460,1000,490),R3(455,570,490,1060),R3(490,1015,600,1145),R3(600,1115,665,1145),R3(490,1015,965,1150),R3(465,1080,535,1145),
+        R3(560,460,690,565),R3(455,460,560,565),R3(880,1020,1025,1150),R3(455,1600,600,1850),R3(690,490,965,570),R3(490,570,965,842)],
+  rooms:[],
+  zones:[{n:'禪堂',lab:[...m3(728,930)],dir:-1,t:'靜坐共修的地方。請關閉手機、脫鞋入內，輕聲慢步。'},
+         {n:'禪園',lab:[...m3(735,1530)],dir:1,t:'石材鋪面的屋頂禪園，可在此經行、散步、靜心。'},
+         {n:'教室',lab:[...m3(800,1725)],dir:1,t:'課程與共修活動使用的教室。'}]}];
+
+let _stone=null;
+function stoneTex(){if(_stone)return _stone;const W=1024,c=document.createElement('canvas');c.width=c.height=W;const g=c.getContext('2d');
+ let seed=11;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;const n=4,ts=W/n;
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){const v=(r()-.5)*12;g.fillStyle=`rgb(${226+v},${221+v},${212+v})`;g.fillRect(i*ts,j*ts,ts,ts);
+  for(let k=0;k<900;k++){const a=r()*.08;g.fillStyle=r()<.5?`rgba(120,110,95,${a})`:`rgba(255,255,255,${a})`;g.fillRect(i*ts+r()*ts,j*ts+r()*ts,1+r()*2.5,1+r()*2.5)}
+  const gr=g.createLinearGradient(i*ts,j*ts,i*ts+ts,j*ts+ts);gr.addColorStop(0,'rgba(255,255,255,.06)');gr.addColorStop(1,'rgba(0,0,0,.04)');g.fillStyle=gr;g.fillRect(i*ts,j*ts,ts,ts)}
+ g.fillStyle='rgba(150,138,120,.55)';for(let i=0;i<=n;i++){g.fillRect(i*ts-2,0,4,W);g.fillRect(0,i*ts-2,W,4)}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return _stone=t}
+
+
+// 每個空間對應的地坪範圍
+FLOORS[0].zones[0].area=[290,830,815,1362];FLOORS[0].zones[1].area=[290,228,815,830];FLOORS[0].zones[2].area=STR;FLOORS[0].zones[3].area=[415,1000,STR[0],STR[3]];
+const DRAFT={"0|佛光書局": {"en": "Fo Guang Bookstore", "t": "「以文化弘揚佛法」是星雲大師創建佛光山的四大宗旨之一。佛光書局陳列佛教經典、星雲大師著作與佛教文創，歡迎您在書香中與法相遇，把一份法喜帶回家。", "te": "\"Propagating the Dharma through culture\" is one of the four objectives Venerable Master Hsing Yun set for Fo Guang Shan. The bookstore offers sutras, the Master's writings, and Buddhist cultural items. May you meet the Dharma among the books and take home a share of its joy.", "nt": "歡迎翻閱及購買，閱後請放回原位。", "ne": "Feel free to browse and purchase; please return books to their place.", "hz": "週二至週日 10:00–16:00（週一休息）", "he": "Tue–Sun, 10 AM–4 PM (closed Mondays)"}, "0|齋堂": {"en": "Dining Hall", "t": "吃飯也是修行。在齋堂過堂用齋，感念一粥一飯來處不易，以清淨心滋養身心，也與大眾結一份歡喜的善緣。", "te": "Eating is also practice. Sharing a meal in the Dining Hall, we remember the effort behind every grain, nourish body and mind with a pure heart, and build joyful affinities with one another.", "nt": "用齋時請止語，取用適量，惜福不浪費。", "ne": "Please keep silent during meals, take only what you need, and cherish every grain.", "hz": "待定", "he": "TBD"}, "0|成佛大道": {"en": "Path to Buddhahood", "t": "一步一腳印，步步皆是菩提路。從一樓拾級而上，通往二樓大雄寶殿；願每一步都放下煩惱，走向自在光明。", "te": "Every step is a step on the path to awakening. These stairs lead up to the Main Shrine on the second floor. May each step let go of a worry and move toward freedom and light.", "nt": "", "ne": "", "hz": "", "he": ""}, "0|展覽區": {"en": "Exhibition Area", "t": "以藝術接引人心，以美感傳遞佛法。展覽區定期展出佛教藝術、星雲大師一筆字與道場活動紀實，也誠摯歡迎藝術家申請展出，讓創作與佛法在此相遇，共同分享真善美的力量。", "te": "Art opens the heart, and beauty carries the Dharma. The Exhibition Area regularly features Buddhist art, Venerable Master Hsing Yun's one-stroke calligraphy, and highlights of temple life. Artists are warmly invited to apply to exhibit here, where creativity meets the Dharma and the power of truth, goodness, and beauty is shared with all.", "nt": "請勿觸摸展品；拍照請關閉閃光燈。藝術家展出申請，請洽服務台。", "ne": "Please do not touch the exhibits; no flash photography. Artists interested in exhibiting may inquire at the Information Desk.", "hz": "週二至週日 10:00–16:00（週一休息）", "he": "Tue–Sun, 10 AM–4 PM (closed Mondays)"}, "1|大雄寶殿": {"en": "Main Shrine", "t": "道場的中心，供奉本師釋迦牟尼佛。大雄寶殿已於 2026 年 8 月 2 日舉行開光落成典禮，目前內部工程仍在收尾，即將正式開放，敬請期待。開放後，每日早晚課誦與法會共修將在此舉行，祈願佛光普照、法水長流。", "te": "The heart of the temple, enshrining Shakyamuni Buddha. The Main Shrine's inauguration ceremony was held on August 2, 2026. Final interior work is now underway, and the shrine will open to the public soon. Once open, daily chanting services and Dharma functions will be held here. May the Buddha's light shine everywhere and the Dharma flow on forever.", "nt": "開放後，入殿請合掌問訊、輕聲慢步；殿內請勿飲食，手機請靜音。", "ne": "When open, please join your palms upon entering and speak softly. No food or drink inside; please silence your phone.", "hz": "施工中，即將開放", "he": "Under construction, opening soon"}, "1|服務台": {"en": "Information Desk", "t": "「給人信心、給人歡喜、給人希望、給人方便」。服務台義工為您提供法會報名、參訪諮詢與各項引導，有任何需要，歡迎隨時詢問。", "te": "\"Give others confidence, joy, hope, and convenience.\" Volunteers at the Information Desk help with Dharma service registration, visitor questions, and directions. Please ask anytime.", "nt": "法會報名、點燈祈福請洽服務台。", "ne": "Visit the desk for Dharma service registration and lamp offerings.", "hz": "週二至週日 10:00–16:00（週一休息）", "he": "Tue–Sun, 10 AM–4 PM (closed Mondays)"}, "1|兒童教室": {"en": "Children's Classroom", "t": "讓菩提種子從小扎根。兒童班以生活化、活潑的方式，帶領孩子學習三好——做好事、說好話、存好心，在歡喜中成長。", "te": "Planting seeds of awakening early. Our children's classes use lively, everyday activities to teach the Three Acts of Goodness: do good deeds, speak good words, and think good thoughts, so children grow up in joy.", "nt": "兒童活動期間，請家長陪同或準時接送。", "ne": "Parents, please stay with your children or pick them up on time.", "hz": "週二至週日 10:00–16:00（週一休息）", "he": "Tue–Sun, 10 AM–4 PM (closed Mondays)"}, "1|教室": {"en": "Classroom", "t": "大雄寶殿施工期間，此處暫作臨時大殿，供奉三尊佛像，早晚課誦與法會共修都在這裡舉行；平日也有佛學課程、讀書會和各項培訓。", "te": "While the Main Shrine is under construction, this room serves as the temporary main shrine, enshrining three Buddha statues; daily chanting services and Dharma functions are held here. On other days, it also hosts Buddhist studies classes, reading groups, and training sessions.", "nt": "臨時大殿期間，入內請合掌問訊、輕聲慢步，手機請靜音。", "ne": "While serving as the temporary shrine, please join your palms upon entering, speak softly, and silence your phone.", "hz": "週二至週日 10:00–16:00（週一休息）", "he": "Tue–Sun, 10 AM–4 PM (closed Mondays)"}, "1|圖書館": {"en": "Library", "t": "書香滿人間。館藏佛學經典、《星雲大師全集》與各類期刊，歡迎您在靜謐中閱讀，與古今智慧對話。", "te": "May the fragrance of books fill the world. The library holds Buddhist classics, the Complete Works of Venerable Master Hsing Yun, and periodicals. Enjoy reading in quiet and converse with timeless wisdom.", "nt": "館內請保持安靜；借閱請登記。", "ne": "Please keep quiet; sign out any books you borrow.", "hz": "週二至週日 10:00–16:00（週一休息）", "he": "Tue–Sun, 10 AM–4 PM (closed Mondays)"}, "2|禪堂": {"en": "Meditation Hall", "t": "禪是生活中的自在。在禪堂靜坐共修，放下外緣、回觀自心，於一呼一吸間體會安住當下的寧靜。", "te": "Chan is ease within everyday life. Sitting together in the Meditation Hall, we set aside outer distractions, turn inward, and find stillness in each breath.", "nt": "請將手機關機、進出輕聲；共修時請勿中途走動。", "ne": "Please turn off your phone, and enter and leave quietly. Please do not move about during sitting.", "hz": "週二至週日 10:00–16:00（週一休息）", "he": "Tue–Sun, 10 AM–4 PM (closed Mondays)"}, "2|禪園": {"en": "Zen Garden", "t": "屋頂上的一方清淨。石材鋪面的禪園適合經行、賞景與靜心，園中供奉千手觀音聖像，慈悲護佑十方，在城市之中，感受天地與心的寬廣。", "te": "A pure space above the city. The stone-paved Zen Garden invites walking meditation and quiet contemplation, with a statue of the Thousand-Armed Guanyin watching over all with compassion, and a moment to feel how vast the sky, and the mind, can be.", "nt": "請輕聲慢步、愛護花木；雨天石面濕滑，請小心行走。", "ne": "Please walk softly and care for the plants. The stone can be slippery when wet.", "hz": "週二至週日 10:00–16:00（週一休息）", "he": "Tue–Sun, 10 AM–4 PM (closed Mondays)"}, "2|教室": {"en": "Classroom", "t": "共修與學習的空間。用於課程、小組共學與各項活動，讓大家在法的薰習中彼此增上。", "te": "A space for study and practice together, used for classes, small-group learning, and activities where we support one another's growth in the Dharma.", "nt": "使用前請先洽服務台登記。", "ne": "Please reserve through the Information Desk before use.", "hz": "週二至週日 10:00–16:00（週一休息）", "he": "Tue–Sun, 10 AM–4 PM (closed Mondays)"}};
+FLOORS.forEach((F,fi)=>F.zones.forEach(z=>Object.assign(z,DRAFT[fi+'|'+z.n]||{})));
+const PHOTOS={'0|佛光書局':['photos/bookstore-1.jpg','photos/bookstore-2.jpg','photos/bookstore-3.jpg'],'0|展覽區':['photos/exhibit-1.jpg','photos/exhibit-2.jpg','photos/exhibit-3.jpg'],'2|教室':['photos/classroom3-1.jpg','photos/classroom3-2.jpg','photos/classroom3-3.jpg'],'1|大雄寶殿':['photos/shrine-c1.jpg','photos/shrine-c2.jpg','photos/shrine-1.jpg','photos/shrine-2.jpg'],'1|教室':['photos/classroom2-1.jpg'],'1|兒童教室':['photos/kids-1.jpg','photos/kids-2.jpg'],'1|服務台':['photos/desk-1.jpg'],'0|齋堂':['photos/dining-1.jpg'],'2|禪堂':['photos/zen-1.jpg'],'2|禪園':['photos/garden-1.jpg','photos/garden-2.jpg','photos/garden-3.jpg'],'1|圖書館':['photos/library-2.jpg','photos/library-1.jpg'],'0|成佛大道':['photos/path-1.jpg','photos/path-2.jpg','photos/path-3.jpg']};
+FLOORS.forEach((F,fi)=>F.zones.forEach(z=>z.photos=PHOTOS[fi+'|'+z.n]||null));
+{const z=FLOORS[1].zones.find(z=>z.n==='教室');z.n='教室（臨時大殿）';z.en='Classroom (Temporary Shrine)'}
+const EXT={n:'佛光山三寶寺',en:'American Buddhist Cultural Society',
+ t:'佛光山三寶寺坐落於舊金山 Van Ness Avenue 1750 號。立面以鏤空磚牆與垂直石柱交織，光影流轉，莊嚴而現代；頂部格柵挑簷向外舒展，如屋簷般接引十方。歡迎您推開大門，在城市之中找到一處安頓身心的所在。',
+ te:'Fo Guang Shan San Bao Temple stands at 1750 Van Ness Avenue in San Francisco. Its facade weaves perforated screen walls with vertical stone fins, a play of light and shadow that is both solemn and contemporary, while the louvered canopy above reaches outward like temple eaves to welcome all. Step through the doors and find a place of peace in the heart of the city.',
+ nt:'入口位於 Van Ness Avenue；開放時間內歡迎入內參訪。',ne:'The entrance is on Van Ness Avenue; visitors are welcome during opening hours.',
+ hz:DRAFT['0|佛光書局'].hz,he:DRAFT['0|佛光書局'].he,
+ photos:[1,2,3,4,5,6].map(i=>`photos/exterior-${i}.jpg`)};
+FLOORS[1].zones.forEach((z,i)=>z.area=FLOORS[1].rooms[i]);
+FLOORS[2].zones[0].area=FLOORS[2].wood[0].slice(0,4);FLOORS[2].zones[1].area=FLOORS[2].stone[0];FLOORS[2].zones[2].area=FLOORS[2].wood[1].slice(0,4);
+
+
+
+FLOORS[0].zones[0].area=[290,830,815,1362];FLOORS[0].zones[1].area=[290,228,815,830];FLOORS[0].zones[2].area=STR;FLOORS[0].zones[3].area=[415,1000,STR[0],STR[3]];
+FLOORS[1].zones.forEach((z,i)=>z.area=FLOORS[1].rooms[i]);
+FLOORS[2].zones[0].area=FLOORS[2].wood[0].slice(0,4);FLOORS[2].zones[1].area=FLOORS[2].stone[0];FLOORS[2].zones[2].area=FLOORS[2].wood[1].slice(0,4);
+
+const EMBED=document.documentElement.classList.contains('embed');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setClearColor(0x000000,0);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));fig.prepend(renderer.domElement);fig.style.background=EMBED?'transparent':'#ffffff';
+const scene=new THREE.Scene();scene.background=EMBED?null:new THREE.Color(0xffffff);
+const camera=new THREE.PerspectiveCamera(30,1,.1,800);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.maxPolarAngle=Math.PI*.49;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+controls.autoRotate=!reduce;controls.autoRotateSpeed=.35;
+// 格點遮罩 → 輪廓
+const C=4,GX=OUT[0]-20,GY=OUT[1]-20,W=Math.ceil((OUT[2]-OUT[0]+40)/C),H=Math.ceil((OUT[3]-OUT[1]+40)/C);
+function raster(rects,v,a=new Uint8Array(W*H)){rects.forEach(r=>{const i0=Math.round((r[0]-GX)/C),i1=Math.round((r[2]-GX)/C),j0=Math.round((r[1]-GY)/C),j1=Math.round((r[3]-GY)/C);for(let j=Math.max(0,j0);j<Math.min(H,j1);j++)for(let i=Math.max(0,i0);i<Math.min(W,i1);i++)a[j*W+i]=v});return a}
+function morph(src,dil,R=2){const o=new Uint8Array(W*H);for(let j=0;j<H;j++)for(let i=0;i<W;i++){let v=dil?0:1;
+ for(let dj=-R;dj<=R&&(dil?!v:v);dj++)for(let di=-R;di<=R;di++){const ii=i+di,jj=j+dj,s=ii<0||jj<0||ii>=W||jj>=H?0:src[jj*W+ii];if(dil&&s){v=1;break}if(!dil&&!s){v=0;break}}o[j*W+i]=v}return o}
+function loops(a){const at=(i,j)=>i>=0&&j>=0&&i<W&&j<H&&a[j*W+i];const nx=new Map(),k=(i,j)=>i+','+j;
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++)if(at(i,j)){if(!at(i,j-1))nx.set(k(i,j),[i+1,j]);if(!at(i+1,j))nx.set(k(i+1,j),[i+1,j+1]);if(!at(i,j+1))nx.set(k(i+1,j+1),[i,j+1]);if(!at(i-1,j))nx.set(k(i,j+1),[i,j])}
+ const out=[];while(nx.size){const[k0]=nx.keys();let[i,j]=k0.split(',').map(Number),kk=k0;const p=[];while(nx.has(kk)){const n=nx.get(kk);nx.delete(kk);p.push([i,j]);[i,j]=n;kk=k(i,j)}
+  const q=p.filter((t,x)=>{const a2=p[(x-1+p.length)%p.length],b2=p[(x+1)%p.length];return!((a2[0]===t[0]&&t[0]===b2[0])||(a2[1]===t[1]&&t[1]===b2[1]))});
+  if(q.length>2)out.push(q.map(([i,j])=>new THREE.Vector2(X(GX+i*C),-Z(GY+j*C))))}return out}
+const area=v=>{let s=0;for(let i=0;i<v.length;i++){const p=v[i],q=v[(i+1)%v.length];s+=p.x*q.y-q.x*p.y}return s/2};
+const inside=(pt,v)=>{let c=false;for(let i=0,j=v.length-1;i<v.length;j=i++){const a2=v[i],b2=v[j];if((a2.y>pt.y)!==(b2.y>pt.y)&&pt.x<(b2.x-a2.x)*(pt.y-a2.y)/(b2.y-a2.y)+a2.x)c=!c}return c};
+function shapes(ls){if(!ls.length)return[];const big=ls.reduce((m,v)=>Math.abs(area(v))>Math.abs(area(m))?v:m,ls[0]),sg=Math.sign(area(big));
+ const o=ls.filter(v=>Math.sign(area(v))===sg),h=ls.filter(v=>Math.sign(area(v))!==sg);
+ return o.map(v=>{const sh=new THREE.Shape(v);h.filter(x=>inside(x[0],v)).forEach(x=>sh.holes.push(new THREE.Path(x)));return sh})}
+function ribbon(g,v,y,w,m){for(let i=0;i<v.length;i++){const p=v[i],q=v[(i+1)%v.length],len=p.distanceTo(q);
+ const b=new THREE.Mesh(new THREE.PlaneGeometry(len+w,w),m);b.rotation.x=-Math.PI/2;b.rotation.z=Math.atan2(q.y-p.y,q.x-p.x);b.position.set((p.x+q.x)/2,y,-(p.y+q.y)/2);g.add(b)}}
+
+
+
+// 線段工具：轉角處線條略微超出，像手繪建築線稿
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+let _sd=3;const rnd=()=>(_sd=(_sd*16807)%2147483647)/2147483647;
+// 手稿感：每條線兩筆、略微抖動、超出長度不一
+function seg(arr,p,q,ext=0,passes=2){const dir=q.clone().sub(p),len=dir.length();if(len<1e-4)return;dir.normalize();
+ const up=Math.abs(dir.y)>.9?V(1,0,0):V(0,1,0),n1=dir.clone().cross(up).normalize(),n2=dir.clone().cross(n1).normalize();
+ for(let k=0;k<passes;k++){const e0=ext*(.4+rnd()*.9)+(k?rnd()*.15:0),e1=ext*(.4+rnd()*.9)+(k?rnd()*.15:0);
+  const a=p.clone().addScaledVector(dir,-e0),b=q.clone().addScaledVector(dir,e1);
+  const off=k?.035:0,o=n1.clone().multiplyScalar((rnd()-.5)*off*2).addScaledVector(n2,(rnd()-.5)*off*2);
+  const steps=Math.max(1,Math.round(len/3));let prev=a.clone().add(o);
+  for(let i=1;i<=steps;i++){const t=i/steps;const pt=a.clone().lerp(b,t).add(o);if(i<steps)pt.addScaledVector(n1,(rnd()-.5)*.05).addScaledVector(n2,(rnd()-.5)*.05);
+   arr.push(prev.x,prev.y,prev.z,pt.x,pt.y,pt.z);prev=pt}}}
+function loopSeg(arr,pts,y,ext=0){for(let i=0;i<pts.length;i++){const p=pts[i],q=pts[(i+1)%pts.length];seg(arr,V(p.x,y,-p.y),V(q.x,y,-q.y),ext)}}
+function lines(arr,mat){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));const l=new THREE.LineSegments(g,mat);return l}
+const L=(c,o)=>new THREE.LineBasicMaterial({color:c,transparent:true,opacity:o});
+const x0=X(OUT[0]),x1=X(OUT[2]),z0=Z(OUT[1]),z1=Z(OUT[3]);
+const corners=[[x0,z0],[x1,z0],[x1,z1],[x0,z1]];
+
+const PALS={
+ baby:{fill:0xa9d2f3,fo:.42,line:0x2a2a30,glow:null},
+ champ:{fill:0xf3e3c0,fo:.38,line:0xa77a2c,glow:0xf0c46a},
+ moon:{fill:0xd9ebff,fo:.4,line:0x3f74ad,glow:0x7fb8ff},
+ jade:{fill:0xd3e8db,fo:.48,line:0x3d7a5c,glow:0x8fd1ad},
+ silver:{fill:0xeceef2,fo:.6,line:0x55595f,glow:0xb9c3d1},
+ cyber:{fill:0xe9edf3,fo:.75,line:0x4b5566,glow:0xaab5c6}};
+const PAL={fillM:new THREE.MeshBasicMaterial({transparent:true,depthWrite:false}),haloM:new THREE.MeshBasicMaterial({transparent:true,depthWrite:false}),haloM2:new THREE.MeshBasicMaterial({transparent:true,depthWrite:false}),lineM:new THREE.LineBasicMaterial({transparent:true,opacity:.95}),coreM:new THREE.MeshBasicMaterial({color:0xd5dce6,transparent:true,opacity:1,depthWrite:false})};
+const floorObjs=[];let roof,atrium;
+FLOORS.forEach((F,fi)=>{const y=FY[fi],main=[],sub=[],grid=[];
+ // 樓板：上下兩條線
+ for(const yy of[y,y+.35]){for(let i=0;i<4;i++){const[a,b]=[corners[i],corners[(i+1)%4]];seg(main,V(a[0],yy,a[1]),V(b[0],yy,b[1]),.9)}}
+ // 柱線
+ corners.forEach(([x,z])=>seg(main,V(x,y,z),V(x,y+FH,z),.7));
+ // 立面窗格
+ const walls=[[x0,z0,x1,z0],[x1,z0,x1,z1],[x0,z1,x1,z1],[x0,z0,x0,z1]];
+ walls.forEach(([ax,az,bx,bz],wi)=>{if(wi===2)return;const len=Math.hypot(bx-ax,bz-az),n=Math.max(2,Math.round(len/4.6));
+  for(let k=1;k<n;k++){const t=k/n,x=ax+(bx-ax)*t,z=az+(bz-az)*t;
+   const door=fi===0&&wi===2&&Math.abs(x-X(572))<1.3;seg(sub,V(x,y+.35,z),V(x,y+FH,z))}
+  for(const h of[1.05,3.3]){if(fi===0&&wi===2&&h<2){seg(sub,V(ax,y+h,az),V(X(548),y+h,az));seg(sub,V(X(596),y+h,az),V(bx,y+h,bz))}else seg(sub,V(ax,y+h,az),V(bx,y+h,bz),.4)}});
+ // 非活動範圍：淡灰線量體
+ const gm=morph(morph(raster(F.grey,1),true,3),false,3);
+ loops(gm).forEach(v=>{loopSeg(grid,v,y+.36);loopSeg(grid,v,y+2.6);v.forEach(p=>seg(grid,V(p.x,y+.36,-p.y),V(p.x,y+2.6,-p.y)))});
+ // 活動空間：黑線＋淡暖色地坪
+ const fills=new THREE.Group(),halos=new THREE.Group(),zl=[],paths=[];
+ const groupsZ=F.merge?[F.zones.map(z=>z.area)]:F.zones.map(z=>[z.area]);
+ groupsZ.forEach(areas=>{let a=raster(areas,1);for(let i=0;i<a.length;i++)if(gm[i])a[i]=0;a=morph(morph(a,false,3),true,2);
+  const ls=loops(a);ls.forEach(v=>{loopSeg(zl,v,y+.37,.35);ribbon(halos,v,y+.36,1.3,PAL.haloM);ribbon(halos,v,y+.362,.42,PAL.haloM2);ribbon(halos,v,y+.364,.14,PAL.coreM);paths.push(v)});
+  shapes(ls).forEach(sh=>{const m=new THREE.Mesh(new THREE.ShapeGeometry(sh),PAL.fillM);m.rotation.x=-Math.PI/2;m.position.y=y+.365;fills.add(m)})});
+ const mm=L(0x2a2a30,.9),ms=L(0x5f6066,.45),mg=L(0x9a9aa0,.5);
+ F.zones.filter(z=>z.stair).forEach(z=>{const r=z.stair,za=Z(r[3]),zb=Z(r[1]),xa=X(r[0])+.08,xb=X(r[2])-.08,n=20,rise=(FH-.35)/n,b=y+.37;
+  let pz=za,ph=b;const prof=[[pz,ph]];
+  for(let k=0;k<n;k++){const z1=za+(zb-za)*(k+1)/n,h=b+rise*(k+1);
+   seg(zl,V(xa,h,pz),V(xb,h,pz),.12,k%4===0?2:1);           // 踏階前緣
+   [xa,xb].forEach(x=>{seg(zl,V(x,ph,pz),V(x,h,pz),0,1);seg(zl,V(x,h,pz),V(x,h,z1),0,1)});
+   prof.push([pz,h],[z1,h]);pz=z1;ph=h}
+  seg(zl,V(xa,ph,pz),V(xb,ph,pz),.2);
+  [xa,xb].forEach(x=>{seg(zl,V(x,b,za),V(x,ph,zb),.3);seg(zl,V(x,b,za),V(x,b,zb),.2,1);seg(zl,V(x,b,zb),V(x,ph,zb),.2,1);
+   seg(zl,V(x,b+rise+1.1,za),V(x,ph+1.1,zb),.4)});         // 扶手
+ });
+ const mz=PAL.lineM.clone();const grp=new THREE.Group();grp.add(lines(main,mm),lines(sub,ms),lines(grid,mg),lines(zl,mz),fills,halos);scene.add(grp);
+ floorObjs.push({grp,mm,ms,mg,mz,fills,halos,paths,y,alpha:1,target:1,base:{mm:.85,ms:.28,mg:0,mz:.95}});
+});
+// 屋頂
+{const y=FY[2]+FH,r=[];for(const yy of[y,y+.35,y+1.1]){for(let i=0;i<4;i++){const[a,b]=[corners[i],corners[(i+1)%4]];seg(r,V(a[0],yy,a[1]),V(b[0],yy,b[1]),yy>y+1?0:.9)}}
+ corners.forEach(([x,z])=>seg(r,V(x,y,z),V(x,y+1.1,z)));roof=lines(r,L(0x1d1a17,.6));scene.add(roof)}
+// Van Ness 立面（南面）：中央三層鏤空磚牆＋鰭片、頂部格柵挑簷、一樓格柵與入口門框
+const facade=new THREE.Group();const fM=L(0x2a2a30,.8),fS=L(0x707580,.38),fT=L(0x8a8f99,.5);
+{const A=[],B=[],T=[],zf=z1,W=x1-x0,top=FY[2]+FH,gH=FH*.92;
+ const tx0=x0+W*.1,tx1=x1-W*.1,nb=8,bw=(tx1-tx0)/nb,fd=.32;
+ // 主體外框與樓層橫帶
+ for(const yy of[gH,FH,FH*2,top]) seg(A,V(tx0,yy,zf),V(tx1,yy,zf),.5);
+ seg(A,V(tx0,gH,zf+fd),V(tx1,gH,zf+fd),.3);
+ // 鰭片
+ for(let k=0;k<=nb;k++){const x=tx0+bw*k,w=.14;
+  for(const xx of[x-w,x+w]){seg(A,V(xx,gH,zf+fd),V(xx,top,zf+fd),.25);seg(B,V(xx,gH,zf),V(xx,top,zf))}
+  seg(B,V(x-w,top,zf+fd),V(x+w,top,zf+fd));}
+ // 交錯方格鏤空磚
+ const fl=[[gH+.25,FH-.15],[FH+.2,FH*2-.15],[FH*2+.2,top-.2]];
+ for(let k=0;k<nb;k++){const bx0=tx0+bw*k+.3,bx1=tx0+bw*(k+1)-.3,cols=4,cw=(bx1-bx0)/cols;
+  fl.forEach(([ya,yb])=>{const rows=Math.round((yb-ya)/cw);const ch=(yb-ya)/rows;
+   for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){if((r+c)%2)continue;const xa=bx0+c*cw+cw*.12,xb=xa+cw*.76,ya2=ya+r*ch+ch*.12,yb2=ya2+ch*.76;
+    seg(T,V(xa,ya2,zf+.05),V(xb,ya2,zf+.05));seg(T,V(xb,ya2,zf+.05),V(xb,yb2,zf+.05));seg(T,V(xb,yb2,zf+.05),V(xa,yb2,zf+.05));seg(T,V(xa,yb2,zf+.05),V(xa,ya2,zf+.05))}})}
+ // 頂部格柵挑簷（向外上揚）
+ const ey=top+.15,fy=top+1.5,fz=zf+1.9,flare=.9;
+ seg(A,V(tx0-.3,ey,zf-.4),V(tx1+.3,ey,zf-.4),.4);seg(A,V(tx0-flare,fy,fz),V(tx1+flare,fy,fz),.5);
+ seg(A,V(tx0-.3,ey,zf-.4),V(tx0-flare,fy,fz));seg(A,V(tx1+.3,ey,zf-.4),V(tx1+flare,fy,fz));
+ const ns=Math.round((tx1-tx0)/.32);
+ for(let i=0;i<=ns;i++){const f=i/ns,xb=tx0-.3+(tx1-tx0+.6)*f,xf=tx0-flare+(tx1-tx0+2*flare)*f;seg(B,V(xb,ey,zf-.4),V(xf,fy,fz))}
+ // 一樓：雨遮橫帶
+ seg(A,V(x0,gH,zf+.9),V(x1,gH,zf+.9),.6);seg(A,V(x0,gH+.3,zf+.9),V(x1,gH+.3,zf+.9),.6);
+ seg(A,V(x0,gH,zf),V(x0,gH,zf+.9));seg(A,V(x1,gH,zf),V(x1,gH,zf+.9));
+ // 入口門框
+ const ec=(tx0+tx1)/2-W*.02,ew=2.2,ed=1.5,eh=gH+.3;
+ [[ec-ew,ec-ew+.35],[ec+ew-.35,ec+ew]].forEach(([a,b])=>{for(const xx of[a,b])for(const zz of[zf,zf+ed])seg(A,V(xx,0,zz),V(xx,eh,zz),.2)});
+ seg(A,V(ec-ew,eh,zf+ed),V(ec+ew,eh,zf+ed),.3);seg(A,V(ec-ew,eh-.45,zf+ed),V(ec+ew,eh-.45,zf+ed),.2);
+ seg(A,V(ec-ew,eh,zf),V(ec-ew,eh,zf+ed));seg(A,V(ec+ew,eh,zf),V(ec+ew,eh,zf+ed));
+ // 單扇大門
+ const dw=.62,dh=3.1;seg(A,V(ec-dw,0,zf+.02),V(ec-dw,dh,zf+.02));seg(A,V(ec+dw,0,zf+.02),V(ec+dw,dh,zf+.02));seg(A,V(ec-dw,dh,zf+.02),V(ec+dw,dh,zf+.02));
+ seg(B,V(ec+dw-.18,1.35,zf+.03),V(ec+dw-.18,1.85,zf+.03));
+ const door=new THREE.Mesh(new THREE.PlaneGeometry(dw*2,dh),new THREE.MeshBasicMaterial({color:0xc9a07a,transparent:true,opacity:.55,depthWrite:false}));door.position.set(ec,dh/2,zf+.01);facade.add(door);facade.userData.door=door;
+ // 大門兩側：純玻璃
+ const glassM=new THREE.MeshBasicMaterial({color:0xcfe0ea,transparent:true,opacity:.35,depthWrite:false});facade.userData.glass=glassM;
+ for(const sx of[-1,1]){const ga=ec+sx*dw,gb=ec+sx*(ew-.35),gx0=Math.min(ga,gb),gx1=Math.max(ga,gb),gt=eh-.45;
+  const gl=new THREE.Mesh(new THREE.PlaneGeometry(gx1-gx0,gt),glassM);gl.position.set((gx0+gx1)/2,gt/2,zf+.015);facade.add(gl);
+  seg(A,V(gx0,gt,zf+.02),V(gx1,gt,zf+.02));
+  seg(T,V(gx0+(gx1-gx0)*.25,gt*.35,zf+.03),V(gx0+(gx1-gx0)*.55,gt*.75,zf+.03));seg(T,V(gx0+(gx1-gx0)*.45,gt*.3,zf+.03),V(gx0+(gx1-gx0)*.62,gt*.55,zf+.03))}
+ // 一樓直條格柵
+ const gz=zf+.35;seg(A,V(x0,.05,gz),V(ec-ew-.2,.05,gz),.3);seg(A,V(ec+ew+.2,.05,gz),V(x1,.05,gz),.3);
+ for(let x=x0+.25;x<x1-.1;x+=.3){if(x>ec-ew-.3&&x<ec+ew+.3)continue;seg(B,V(x,.05,gz),V(x,gH-.1,gz),0,1)}
+ seg(A,V(x0,gH-.1,gz),V(ec-ew-.2,gH-.1,gz));seg(A,V(ec+ew+.2,gH-.1,gz),V(x1,gH-.1,gz));
+ // 招牌
+ const sx=ec-ew-1.6;seg(A,V(sx,.6,gz+.05),V(sx,3.6,gz+.05));seg(A,V(sx+.6,.6,gz+.05),V(sx+.6,3.6,gz+.05));seg(A,V(sx,3.6,gz+.05),V(sx+.6,3.6,gz+.05));seg(A,V(sx,.6,gz+.05),V(sx+.6,.6,gz+.05));
+ {const c=document.createElement('canvas');c.width=64;c.height=320;const g=c.getContext('2d');g.fillStyle='#2b2b30';g.font='600 40px "Noto Serif TC",serif';g.textAlign='center';'佛光山三寶寺'.split('').forEach((ch,i)=>g.fillText(ch,32,48+i*50));
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const sg=new THREE.Mesh(new THREE.PlaneGeometry(.5,2.8),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));sg.position.set(sx+.3,2.1,gz+.07);facade.add(sg);facade.userData.sign=sg}
+ const rx=ec+ew+1.2;seg(A,V(rx,2.2,gz+.05),V(rx+3.4,2.2,gz+.05));seg(A,V(rx,2.7,gz+.05),V(rx+3.4,2.7,gz+.05));seg(A,V(rx,2.2,gz+.05),V(rx,2.7,gz+.05));seg(A,V(rx+3.4,2.2,gz+.05),V(rx+3.4,2.7,gz+.05));
+ {const c=document.createElement('canvas');c.width=1024;c.height=150;const g=c.getContext('2d');g.fillStyle='#2b2b30';g.font='500 54px "Noto Sans TC",sans-serif';g.textAlign='center';g.textBaseline='middle';
+  if(g.letterSpacing!==undefined)g.letterSpacing='6px';g.fillText('AMERICAN BUDDHIST CULTURAL SOCIETY',512,78,980);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const en=new THREE.Mesh(new THREE.PlaneGeometry(3.3,.48),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));en.position.set(rx+1.7,2.45,gz+.07);facade.add(en);facade.userData.en=en}
+ facade.add(lines(A,fM),lines(B,fS),lines(T,fT));scene.add(facade)}
+// 地面：人行道、街道線
+{const g=[],dg=[],off=2.2;
+ const sx0=x0-off,sx1=x1+off,sz0=z0-off,sz1=z1+off;
+ [[sx0,sz0,sx1,sz0],[sx1,sz0,sx1,sz1],[sx1,sz1,sx0,sz1],[sx0,sz1,sx0,sz0]].forEach(([a,b,c,d])=>seg(g,V(a,0,b),V(c,0,d),4));
+ const E=22;[[x0-E,z1+6,x1+E,z1+6],[x0-E,z0-6,x1+E,z0-6],[x0-6,z0-E,x0-6,z1+E],[x1+6,z0-E,x1+6,z1+E]].forEach(([a,b,c,d])=>seg(g,V(a,0,b),V(c,0,d)));
+ [[x0-E,z1+10,x1+E,z1+10],[x0-E,z0-10,x1+E,z0-10],[x0-10,z0-E,x0-10,z1+E],[x1+10,z0-E,x1+10,z1+E]].forEach(([a,b,c,d])=>seg(dg,V(a,0,b),V(c,0,d)));
+ for(let i=0;i<6;i++){const zz=z1+6.6+i*.0;}
+ scene.add(lines(g,L(0x8f8880,.5)));const dl=lines(dg,new THREE.LineDashedMaterial({color:0xb0a9a1,dashSize:1.2,gapSize:.9,transparent:true,opacity:.7}));dl.computeLineDistances();scene.add(dl)}
+
+// 標籤
+const tags=[];
+function tag(txt,p,cls,go,floor){const el=document.createElement('button');el.className='tag '+cls;el.innerHTML='<span class="lb"></span><span class="stem"></span>';el.firstChild.textContent=txt;if(go)el.onclick=go;else el.tabIndex=-1;fig.append(el);const t={el,v:new THREE.Vector3(...p),cls,floor};tags.push(t);return t}
+FLOORS.forEach((F,fi)=>F.zones.forEach(z=>{const t=tag(z.n,[X(z.lab[0]),FY[fi]+2.4,Z(z.lab[1])],'zone',()=>(zoomed&&curZone===z)?focusFloor(fi):enterZone(fi,z),fi);t.z=z}));
+[['VAN NESS AVE',560,1362+190],['POLK ST',550,228-190],['CLAY ST',290-190,800],['SACRAMENTO ST',815+190,800]].forEach(([n,x,y])=>tag(n,[X(x),0,Z(y)],'street',null,-1));
+{const t=tag('佛光山三寶寺',[X(572),FH*.95+1.6,Z(1362)+1.2],'zone',()=>openExt(),-9);t.z=EXT;t.ext=true}
+function openExt(){if(panelZone===EXT){closePanel();return}
+ focus=-1;zoomed=false;curZone=null;style(-1);backBtn.classList.add('on');info.classList.remove('on');
+ const d=fit(70);const[p,t]=viewFrom(0,FH*1.4,z1,d,.28);fly(p,t);openPanel(-1,EXT)}
+const flTags=FLOORS.map((F,fi)=>tag(F.name,[x0-1.6,FY[fi]+FH/2,z1+1.6],'fl',()=>focus===fi&&!zoomed?overview():focusFloor(fi),-2));
+flTags.forEach((t,i)=>{t.fixed=true;t.el.style.left='16px';t.el.style.top=(16+(2-i)*50)+'px';t.el.style.transform='none'});
+
+const comets=[];
+// 流光：細長漸細的光束，前端柔光點
+{const SEG=28,LEN=3.2;
+ const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');const gr=g.createRadialGradient(64,64,0,64,64,64);
+  gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.18,'rgba(240,244,250,.9)');gr.addColorStop(.45,'rgba(150,165,190,.35)');gr.addColorStop(1,'rgba(150,165,190,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t})();
+ const headM=new THREE.MeshBasicMaterial({map:glowTex,transparent:true,depthWrite:false});
+ const headG=new THREE.PlaneGeometry(1.5,1.5);headG.rotateX(-Math.PI/2);
+ const streakM=new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,side:THREE.DoubleSide});
+ floorObjs.forEach(o=>o.paths.forEach(v=>{const pts=v.map(p=>new THREE.Vector3(p.x,o.y+.43,-p.y));const cum=[0];for(let i=0;i<pts.length;i++)cum.push(cum[i]+pts[i].distanceTo(pts[(i+1)%pts.length]));
+  const total=cum[pts.length];const n=Math.max(1,Math.round(total/45));
+  for(let c=0;c<n;c++){const geo=new THREE.BufferGeometry();const pos=new Float32Array((SEG+1)*2*3),col=new Float32Array((SEG+1)*2*4),idx=[];
+   for(let i=0;i<=SEG;i++){const f=i/SEG,a=Math.pow(1-f,1.6),w=[1,1,1];const r=1-f*.12,gc=1-f*.08,bc=1;for(const k of[0,1]){const o4=(i*2+k)*4;col[o4]=r;col[o4+1]=gc;col[o4+2]=bc;col[o4+3]=a}
+    if(i<SEG){const q=i*2;idx.push(q,q+1,q+2,q+1,q+3,q+2)}}
+   geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('color',new THREE.BufferAttribute(col,4));geo.setIndex(idx);
+   const streak=new THREE.Mesh(geo,streakM);streak.frustumCulled=false;const head=new THREE.Mesh(headG,headM);
+   o.halos.add(streak,head);comets.push({pts,cum,total,geo,head,t:total*c/n,SEG,LEN})}}))}
+function cometPos(c,d,out){d=((d%c.total)+c.total)%c.total;let i=0;while(c.cum[i+1]<d)i++;const a=c.pts[i],b=c.pts[(i+1)%c.pts.length],f=(d-c.cum[i])/(c.cum[i+1]-c.cum[i]||1);return out.copy(a).lerp(b,f)}
+const _p=new THREE.Vector3(),_q=new THREE.Vector3(),_n=new THREE.Vector3();
+function updateComet(c){const pos=c.geo.attributes.position.array;
+ for(let i=0;i<=c.SEG;i++){const f=i/c.SEG,d=c.t-f*c.LEN;cometPos(c,d,_p);cometPos(c,d+.05,_q);_n.subVectors(_q,_p);_n.set(-_n.z,0,_n.x).normalize();
+  const w=.15*(1-f)+.015;pos[i*6]=_p.x+_n.x*w;pos[i*6+1]=_p.y;pos[i*6+2]=_p.z+_n.z*w;pos[i*6+3]=_p.x-_n.x*w;pos[i*6+4]=_p.y;pos[i*6+5]=_p.z-_n.z*w}
+ c.geo.attributes.position.needsUpdate=true;cometPos(c,c.t,c.head.position);c.head.position.y+=.005}
+function setPal(k){const p=PALS[k];PAL.fillM.color.setHex(p.fill);PAL.fillM.opacity=p.fo;
+ floorObjs.forEach(o=>{o.mz.color.setHex(p.line);o.halos.visible=!!p.glow&&o.fills.visible});
+ if(p.glow){PAL.haloM.color.setHex(0xa9b4c4);PAL.haloM.opacity=.45;PAL.haloM2.color.setHex(0x7d8aa0);PAL.haloM2.opacity=.9}
+ curPal=k;document.querySelectorAll('.pal').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));}
+let curPal='baby';
+document.querySelectorAll('.pal').forEach(b=>b.onclick=()=>setPal(b.dataset.k));
+{const cv=renderer.domElement,ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let down=null;
+ const box=new THREE.Box3(new THREE.Vector3(x0-.5,-.5,z0-.5),new THREE.Vector3(x1+.5,FY[2]+FH+1.2,z1+.5));
+ cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY,performance.now()]});
+ cv.addEventListener('pointerup',e=>{if(!down)return;const[dx,dy,t]=down;down=null;if(Math.hypot(e.clientX-dx,e.clientY-dy)>6||performance.now()-t>400)return;
+  const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,camera);
+  if(!ray.ray.intersectsBox(box)&&focus>=0)overview()})}
+const info=document.getElementById('info'),it=document.getElementById('it'),ip=document.getElementById('ip');
+const backBtn=document.getElementById('back'),spinBtn=document.getElementById('spin');
+let focus=-1,zoomed=false,curZone=null,tw=null,userSpin=controls.autoRotate;
+const syncSpin=()=>spinBtn.textContent=controls.autoRotate?ui('pause'):ui('auto');syncSpin();
+spinBtn.onclick=()=>{controls.autoRotate=!controls.autoRotate;userSpin=controls.autoRotate;syncSpin()};
+const fit=d=>d*Math.max(1,Math.pow(1.4/Math.max(.35,camera.aspect),.6));
+// 飛行時以球座標過渡：目標點、距離、仰角平滑變化，水平方向持續自轉
+function sph(p,t){const o=p.clone().sub(t),r=o.length();return{r,el:Math.asin(o.y/r)}}
+function fly(p,t,dur=1400){const P=new THREE.Vector3(...p),T=new THREE.Vector3(...t),a=sph(camera.position,controls.target),b=sph(P,T);
+ tw={t0:controls.target.clone(),t1:T,r0:a.r,r1:b.r,e0:a.el,e1:b.el,s:performance.now(),last:performance.now(),d:reduce?1:dur};controls.enabled=false}
+const roofA={v:1,t:1};
+function style(fi){floorObjs.forEach((o,i)=>{const on=fi<0||i===fi;
+ o.target=on?1:0;o.base={mm:.85,ms:fi<0?.28:0,mg:fi<0?0:.5,mz:.95};o.ms.visible=fi<0;o.mg.visible=fi>=0&&i===fi;
+ o.fills.visible=on;o.halos.visible=on&&!!PALS[curPal].glow});roofA.t=fi<0?1:0;
+ flTags.forEach((t,i)=>{t.el.classList.toggle('on',i===fi)})}
+// 拉近時沿用目前的觀看方向，只改變距離與高度，不會繞到另一側
+function viewFrom(cx,cy,cz,dist,elev){const az=Math.atan2(camera.position.x-controls.target.x,camera.position.z-controls.target.z);const hd=dist*Math.cos(elev);
+ return[[cx+Math.sin(az)*hd,cy+dist*Math.sin(elev),cz+Math.cos(az)*hd],[cx,cy,cz]]}
+function overview(){closePanel();focus=-1;zoomed=false;curZone=null;style(-1);backBtn.classList.remove('on');info.classList.remove('on');
+ const d=fit(150);const[p,t]=viewFrom(0,7,4,d*.81,.245);fly(p,t);controls.autoRotate=userSpin&&!reduce;syncSpin()}
+function focusFloor(fi){closePanel();focus=fi;zoomed=false;curZone=null;style(fi);backBtn.classList.add('on');
+ it.textContent=fn(fi);ip.textContent=FLOORS[fi].zones.map(nm).join(ui('sep'))+ui('floorHint');info.classList.add('on');
+ const d=fit(145),y=FY[fi];const[p,t]=viewFrom(0,y,2,d*.92,.74);fly(p,t)}
+const zp=document.getElementById('zp'),zpTrack=document.getElementById('zpTrack'),zpDots=document.getElementById('zpDots');
+const PH=[['#cfd8d3','#9fb2aa'],['#e6dccb','#c4ad8a'],['#d7dde6','#a3afc0'],['#e3e1d9','#b9b4a6']];
+function phHTML(name,i){const[a,b]=PH[i%PH.length];
+ const svg=`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="300" fill="url(#g${i})"/><g fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2"><path d="M40 250 L200 150 L360 250"/><path d="M120 200 V120 H280 V200"/><path d="M60 250 H340"/><rect x="170" y="150" width="60" height="50"/></g></svg>`;
+ return `<div class="ph">${svg}<span>${name}${ui('sep')}${ui('photo')} ${i+1} (${ui('demo')})</span></div>`}
+function openPanel(fi,z){const m=zp.dataset.m;zp.classList.remove('open');
+ const ps=z.photos;const n=ps?ps.length:3;
+ zpTrack.innerHTML=ps?ps.map((src,i)=>`<div class="ph"><img src="${src}" alt="" loading="${i?'lazy':'eager'}" decoding="async"></div>`).join(''):[0,1,2].map(i=>phHTML(nm(z),i)).join('');zpTrack.scrollLeft=0;
+ zpTrack.querySelectorAll('img').forEach(im=>im.alt=nm(z));
+ zpDots.innerHTML=Array.from({length:n},(_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+ zp.classList.toggle('single',n<2);
+ document.getElementById('zpFl').textContent=fn(fi);document.getElementById('zpT').textContent=nm(z);document.getElementById('zpD').textContent=ds(z);
+ document.getElementById('zpDl').innerHTML=`<dt>${fi<0?(LANG==='en'?'Address':'地址'):ui('fl')}</dt><dd></dd><dt>${ui('hrs')}</dt><dd></dd><dt>${ui('notes')}</dt><dd></dd>`;{const dd=document.querySelectorAll('#zpDl dd'),dt=document.querySelectorAll('#zpDl dt');const en=LANG==='en';dd[0].textContent=fn(fi);const h=en?z.he:z.hz,n=en?z.ne:z.nt;dd[1].textContent=h??ui('tbd');dd[2].textContent=n??ui('tbd');[[1,h],[2,n]].forEach(([i,v])=>{const hide=v==='';dt[i].hidden=hide;dd[i].hidden=hide})}document.getElementById('zpMore').textContent=ui('more');
+ info.classList.remove('on');zp.classList.remove('on');void zp.offsetWidth;zp.classList.add('on');panelZone=z;cardPos=null;cardSide=0}
+function closePanel(){zp.classList.remove('on');panelZone=null}
+let panelZone=null,cardPos=null,cardSide=0;
+zpTrack.addEventListener('scroll',()=>{const i=Math.round(zpTrack.scrollLeft/zpTrack.clientWidth);[...zpDots.children].forEach((d,k)=>d.classList.toggle('on',k===i))});
+document.getElementById('zpPrev').onclick=()=>zpTrack.scrollBy({left:-zpTrack.clientWidth,behavior:reduce?'auto':'smooth'});
+document.getElementById('zpNext').onclick=()=>zpTrack.scrollBy({left:zpTrack.clientWidth,behavior:reduce?'auto':'smooth'});
+document.getElementById('zpX').onclick=()=>{closePanel();if(zoomed)focusFloor(focus)};
+document.getElementById('zpMore').onclick=e=>{const o=zp.classList.toggle('open');e.target.textContent=o?(LANG==='en'?'Less':'收合'):ui('more')};
+function enterZone(fi,z){focus=fi;zoomed=true;curZone=z;style(fi);
+ const cx=X(z.lab[0]),cz=Z(z.lab[1]),y=FY[fi],d=fit(62);
+ {const[p,t]=viewFrom(cx,y+.4,cz,d*.97,.61);fly(p,t)}
+ openPanel(fi,z);backBtn.classList.add('on')}
+function applyLang(){document.documentElement.lang=LANG==='en'?'en':'zh-Hant';document.title=ui('title');
+ document.getElementById('hT').textContent=ui('title');document.getElementById('hS').textContent=ui('sub');document.getElementById('hN').textContent=ui('note');
+ document.getElementById('lang').textContent=ui('btn');backBtn.textContent=ui('back');syncSpin();
+ tags.forEach(t=>{if(t.z)t.el.firstChild.textContent=nm(t.z)});flTags.forEach((t,i)=>t.el.firstChild.textContent=fn(i));
+ if(panelZone)openPanel(focus,panelZone);else if(focus>=0&&info.classList.contains('on')){it.textContent=fn(focus);ip.textContent=FLOORS[focus].zones.map(nm).join(ui('sep'))+ui('floorHint')}}
+document.getElementById('lang').onclick=()=>{LANG=LANG==='en'?'zh':'en';try{localStorage.setItem('tourLang',LANG)}catch(e){}applyLang()};
+backBtn.onclick=()=>zoomed?focusFloor(focus):overview();
+let lastAsp=0,refit=null;
+function size(){const w=fig.clientWidth,h=fig.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+ if(lastAsp&&Math.abs(camera.aspect-lastAsp)>.15&&focus<0&&!zoomed&&!panelZone){clearTimeout(refit);refit=setTimeout(()=>overview(),250)}lastAsp=camera.aspect}
+const ro=new ResizeObserver(size);ro.observe(fig);size();
+setPal('cyber');
+style(-1);{const d=fit(150);camera.position.set(d*.3,d*.2,d*.72);controls.target.set(0,7,4);controls.minDistance=8;controls.maxDistance=300}
+const tmp=new THREE.Vector3();
+function frame(now){
+ if(tw){const k=Math.min(1,(now-tw.s)/tw.d),e=k<.5?4*k*k*k:1-(-2*k+2)**3/2,dts=(now-tw.last)/1000;tw.last=now;
+  let az=Math.atan2(camera.position.x-controls.target.x,camera.position.z-controls.target.z);if(controls.autoRotate)az-=2*Math.PI/60*controls.autoRotateSpeed*dts;
+  controls.target.lerpVectors(tw.t0,tw.t1,e);const r=tw.r0+(tw.r1-tw.r0)*e,el=tw.e0+(tw.e1-tw.e0)*e,hd=r*Math.cos(el);
+  camera.position.set(controls.target.x+Math.sin(az)*hd,controls.target.y+r*Math.sin(el),controls.target.z+Math.cos(az)*hd);camera.lookAt(controls.target);
+  if(k>=1){tw=null;controls.enabled=true}}
+ if(!tw)controls.update();
+ {const dt=Math.min(.05,(now-(frame.last||now))/1000);frame.last=now;const sp=reduce?0:5.5;
+  for(const c of comets){c.t+=dt*sp;if(c.head.parent.visible)updateComet(c)}
+  floorObjs.forEach(o=>{o.alpha+=(o.target-o.alpha)*Math.min(1,dt*5);const a=o.alpha;o.mm.opacity=o.base.mm*a;o.ms.opacity=o.base.ms*a;o.mg.opacity=o.base.mg*a;o.mz.opacity=o.base.mz*a;o.grp.visible=a>.02});
+  roof.material.opacity=.6*roofA.v;{const a=roofA.v;fM.opacity=.8*a;fS.opacity=.38*a;fT.opacity=.5*a;facade.userData.door.material.opacity=.55*a;facade.userData.glass.opacity=.35*a;facade.userData.sign.material.opacity=a;facade.userData.en.material.opacity=a;facade.visible=a>.02}roofA.v+=(roofA.t-roofA.v)*Math.min(1,dt*5);roof.visible=roofA.v>.02;
+  const pulse=reduce?1:.85+.15*Math.sin(now*.0025);PAL.haloM.opacity=.45*pulse;PAL.haloM2.opacity=.9*(.9+.1*pulse)}
+ renderer.render(scene,camera);
+ const w=fig.clientWidth,h=fig.clientHeight;
+ for(const t of tags){if(t.fixed)continue;const hide=t.ext?focus>=0:(t.floor>=0&&(focus<0||t.floor!==focus));tmp.copy(t.v).project(camera);
+  const vis=!hide&&tmp.z<1&&Math.abs(tmp.x)<1.1&&Math.abs(tmp.y)<1.1;t.el.style.display=vis?'':'none';
+  if(vis){const c=t.cls!=='zone';t.el.style.transform=`translate(${(tmp.x*.5+.5)*w}px,${(-tmp.y*.5+.5)*h}px) translate(-50%,${c?'-50%':'-100%'})`}}
+ if(panelZone){const t=tags.find(t=>t.cls==='zone'&&t.z===panelZone);if(t){tmp.copy(t.v).project(camera);
+  const ax=(tmp.x*.5+.5)*w,ay=(-tmp.y*.5+.5)*h,cw=zp.offsetWidth,ch=zp.offsetHeight;
+  const off=t.el.offsetWidth/2+18;
+  if(!cardSide)cardSide=ax+off+cw>w-12?-1:1;               // 開啟時決定左右，之後固定不再切換
+  let px=cardSide>0?ax+off:ax-cw-off,py=ay-ch*.5;
+  px=Math.max(12,Math.min(w-cw-12,px));py=Math.max(12,Math.min(h-ch-12,py));
+  if(!cardPos)cardPos={x:px,y:py};else{const k=reduce?1:.12;cardPos.x+=(px-cardPos.x)*k;cardPos.y+=(py-cardPos.y)*k}
+  zp.style.transform=`translate(${cardPos.x}px,${cardPos.y}px)`}}
+ requestAnimationFrame(frame)}
+applyLang();
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

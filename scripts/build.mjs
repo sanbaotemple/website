@@ -194,9 +194,10 @@ function home(c, lang) {
   return heroHTML + c.home.sections.map(s => section(s, c, lang)).join('');
 }
 
+const tour3d = (t) => `<ul class="tour-howto reveal">${t.howto.map(([b, d]) => `<li><b>${esc(b)}</b>${esc(d)}</li>`).join('')}</ul><iframe class="tour-3d" src="${esc(t.src)}" title="${esc(t.title)}" allowfullscreen loading="lazy"></iframe>`;
 function sub(c, lang, p) {
   if (p.noHero) return p.sections.map(s => section(s, c, lang)).join('');
-  const hero = `<section class="page-hero"><div class="wrap"><h1 class="display reveal">${esc(p.title)}</h1>${p.lede ? `<p class="lede reveal">${esc(p.lede)}</p>` : ''}${p.banner ? `<div class="banner reveal">${img(p.banner, p.title, '', true)}</div>` : ''}</div></section>`;
+  const hero = `<section class="page-hero"><div class="wrap"><h1 class="display reveal">${esc(p.title)}</h1>${p.tour3d ? tour3d(p.tour3d) : p.lede ? `<p class="lede reveal">${esc(p.lede)}</p>` : ''}${p.banner ? `<div class="banner reveal">${img(p.banner, p.title, '', true)}</div>` : ''}</div></section>`;
   return hero + p.sections.map(s => section(s, c, lang)).join('');
 }
 

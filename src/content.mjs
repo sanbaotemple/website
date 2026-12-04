@@ -251,9 +251,7 @@ const zh = {
       ] },
       { id: 'calendar', kind: 'calendar', title: '寺院行事曆', lede: '2026 – 2027 年全年活動。日期如有異動，以寺方公告為準。' },
     ] },
-    tour: { title: '空間導覽', lede: '大雄寶殿、禪堂、庭園、天井、佛光書局、展覽空間與屋頂觀音。', banner: 'shrine-render.jpg', sections: [
-      { kind: 'gallery', items: ['shrine-hall.jpg', 'courtyard.jpg', 'skylight-stair.jpg', 'bookstore-shelf.jpg', 'guanyin-upper.jpg', 'bookstore-wide.jpg', 'zen-wall.jpg', 'courtyard-garden.jpg', 'exhibition.jpg', 'rooftop-guanyin.jpg', 'buddha-wood.jpg', 'facade-sky.jpg', 'lanterns-dining.jpg', 'sutra-copying.jpg'] },
-    ] },
+    tour: { title: '空間導覽', lede: '大雄寶殿、禪堂、庭園、天井、佛光書局、展覽空間與屋頂觀音。', tour3d: { src: '/tour3d/', title: '3D 空間導覽', howto: [['旋轉', '拖曳畫面，360° 環看整棟建築'], ['樓層', '點左上角的樓層，進入該層'], ['地點', '點地點拉近，查看介紹與照片；再點一下回到整層']] }, sections: [] },
     news: { title: '人間報導', lede: '慈善行動、社區關懷與道場紀實。', sections: [] },
     volunteer: { title: '義工服務', lede: '在服務中修福修慧、廣結善緣。歡迎依興趣加入。', sections: [
       { kind: 'tiles', items: [
@@ -410,9 +408,7 @@ const en = {
       ] },
       { id: 'calendar', kind: 'calendar', title: 'Temple calendar', lede: 'Events for 2026 – 2027. Dates may change; please check the latest announcements.' },
     ] },
-    tour: { title: 'Temple tour', lede: 'Shrine hall, meditation hall, courtyard, light well, bookstore, exhibition space and the rooftop Guanyin.', banner: 'shrine-render.jpg', sections: [
-      { kind: 'gallery', items: ['shrine-hall.jpg', 'courtyard.jpg', 'skylight-stair.jpg', 'bookstore-shelf.jpg', 'guanyin-upper.jpg', 'bookstore-wide.jpg', 'zen-wall.jpg', 'courtyard-garden.jpg', 'exhibition.jpg', 'rooftop-guanyin.jpg', 'buddha-wood.jpg', 'facade-sky.jpg', 'lanterns-dining.jpg', 'sutra-copying.jpg'] },
-    ] },
+    tour: { title: 'Temple tour', lede: 'Shrine hall, meditation hall, courtyard, light well, bookstore, exhibition space and the rooftop Guanyin.', tour3d: { src: '/tour3d/#en', title: '3D Tour', howto: [['Rotate', 'Drag to view the building in 360°'], ['Floors', 'Tap a floor at the top left to enter it'], ['Locations', 'Tap a location to zoom in and see photos and details; tap again to return to the floor']] }, sections: [] },
     news: { title: 'News', lede: 'Charity, community care and temple life.', sections: [] },
     volunteer: { title: 'Volunteer', lede: 'Serve, cultivate, and make good connections. Join the team that fits you.', sections: [
       { kind: 'tiles', items: [
