@@ -421,7 +421,7 @@ footer.site h4{font-size:16px;letter-spacing:0;text-transform:none;font-family:v
 @media (max-width:640px){.slides{aspect-ratio:4/5}.slide img{max-width:94%;max-height:82%}.slide-cta{left:50%;right:auto;transform:translateX(-50%);bottom:42px}}
 
 /* 空間導覽: two rows drifting opposite ways */
-.tour-preview{position:relative;display:block;height:clamp(360px,52vw,600px);border-radius:var(--r-lg);background:var(--paper-2);overflow:hidden}
+.tour-preview{position:relative;display:block;height:clamp(360px,52vw,600px);border-radius:var(--r-lg);background:#2a2016;overflow:hidden}
 .tour-preview iframe{display:block;width:100%;height:100%;border:0;pointer-events:none;background:transparent}
 .tour-preview .btn{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);white-space:nowrap}
 .marquee{display:grid;gap:14px;margin:0 calc(-1 * var(--gut));-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
