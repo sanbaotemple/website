@@ -142,10 +142,11 @@ html.embed body{background:transparent}html.embed .band{padding:0}html.embed .wr
 .note{font-size:13px;color:var(--mut);margin-top:10px}
 @media(max-width:760px){.styles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){html:not(.embed) .ctl{top:auto;bottom:12px}.info{bottom:68px}.tag .lb{font-size:13px;padding:4px 10px}}
+html.preview .ctl,html.preview .tag.fl,html.preview .info,html.preview .zp{display:none!important}html.preview .tag{pointer-events:none}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
-<script>(function(){var e=false;try{e=window.self!==window.top}catch(x){e=true}if(e||/embed/.test(location.hash))document.documentElement.classList.add('embed')})()</script>
+<script>(function(){var e=false;try{e=window.self!==window.top}catch(x){e=true}if(e||/embed/.test(location.hash))document.documentElement.classList.add('embed');if(/preview/.test(location.hash))document.documentElement.classList.add('preview')})()</script>
 <body>
 <div class="band"><div class="wrap">
   <h1 id="hT">道場 3D 導覽</h1>
