@@ -141,7 +141,7 @@ html[lang=en] .fig .tag .lb{letter-spacing:.05em!important;font-family:'Noto San
 html.embed body{background:transparent}html.embed .band{padding:0}html.embed .wrap{max-width:none}html.embed h1,html.embed .sub,html.embed .note{display:none}html.embed .fig{height:100vh;min-height:0;border-radius:0;border:0}
 .note{font-size:13px;color:var(--mut);margin-top:10px}
 @media(max-width:760px){.styles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.ctl{top:auto;bottom:12px}.info{bottom:68px}.tag .lb{font-size:13px;padding:4px 10px}}
+@media(max-width:600px){html:not(.embed) .ctl{top:auto;bottom:12px}.info{bottom:68px}.tag .lb{font-size:13px;padding:4px 10px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -541,7 +541,7 @@ function frame(now){
  const w=fig.clientWidth,h=fig.clientHeight;
  for(const t of tags){if(t.fixed)continue;const hide=t.ext?focus>=0:(t.floor>=0&&(focus<0||t.floor!==focus));tmp.copy(t.v).project(camera);
   const vis=!hide&&tmp.z<1&&Math.abs(tmp.x)<1.1&&Math.abs(tmp.y)<1.1;t.el.style.display=vis?'':'none';
-  if(vis){const c=t.cls!=='zone';t.el.style.transform=`translate(${(tmp.x*.5+.5)*w}px,${(-tmp.y*.5+.5)*h}px) translate(-50%,${c?'-50%':'-100%'})`}}
+  if(vis){const c=t.cls!=='zone';let x=(tmp.x*.5+.5)*w;if(!c){const hw=t.el.offsetWidth/2+6;x=hw*2<w?Math.min(Math.max(x,hw),w-hw):w/2}t.el.style.transform=`translate(${x}px,${(-tmp.y*.5+.5)*h}px) translate(-50%,${c?'-50%':'-100%'})`}}
  if(panelZone){const t=tags.find(t=>t.cls==='zone'&&t.z===panelZone);if(t){tmp.copy(t.v).project(camera);
   const ax=(tmp.x*.5+.5)*w,ay=(-tmp.y*.5+.5)*h,cw=zp.offsetWidth,ch=zp.offsetHeight;
   const off=t.el.offsetWidth/2+18;
