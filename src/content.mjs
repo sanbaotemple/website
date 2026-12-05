@@ -6,6 +6,7 @@
 // The registration form is its own Vercel project, served here at /form/ through a rewrite (vercel.json).
 export const FORM_URL = '/form';
 export const FORM_ORIGIN = 'https://sanbao-dharma-2026.vercel.app'; // where the build reads forms.js
+const PAYPAL = 'https://www.paypal.com/us/fundraiser/charity/2239934'; // PayPal Giving Fund → American Buddhist Cultural Society
 
 const site = {
   phone: '(415) 776-6538', phoneTel: '+14157766538', email: 'sanbao@ibps.org',
@@ -66,19 +67,19 @@ const calendar = [
 // Extras for events listed in the registration site's forms.js
 const eventInfo = {
   'amitabha-2026': { en: 'Amitabha Buddha Dharma Service', img: 'poster-amitabha.jpg', fit: true },
-  'guardians-2026': { en: 'Dharma Protectors Merit Dedication' },
-  'light-2027': { en: '2027 Light Offering' },
-  'peace-lantern-2027': { en: 'Peace Lantern Service' },
-  'celestial-2027': { en: 'Offering to Buddhas & Celestial Guardians' },
-  'compassion-spring-2027': { en: 'Great Compassion Repentance' },
-  'qingming-2027': { en: 'Qing-Ming Water Repentance' },
-  'bathing-2027': { en: 'Buddha Bathing Service' },
-  'ulkamukha-2027': { en: 'Yankou Dharma Service' },
-  'compassion-summer-2027': { en: 'Great Compassion Repentance' },
-  'sangha-2027': { en: 'Sangha Offering' },
-  'liang-2027': { en: 'Emperor Liang Repentance' },
-  'compassion-autumn-2027': { en: 'Great Compassion Repentance' },
-  'medicine-2027': { en: 'Medicine Buddha Dharma Service' },
+  'guardians-2026': { en: 'Dharma Protectors Merit Dedication', img: 'event-guardians.jpg' },
+  'light-2027': { en: '2027 Light Offering', img: 'event-light.jpg', fit: true },
+  'peace-lantern-2027': { en: 'Peace Lantern Service', img: 'event-peace-lantern.jpg', fit: true },
+  'celestial-2027': { en: 'Offering to Buddhas & Celestial Guardians', img: 'event-celestial.jpg' },
+  'compassion-spring-2027': { en: 'Great Compassion Repentance', img: 'event-compassion-zh.jpg', imgEn: 'event-compassion-en.jpg', fit: true },
+  'qingming-2027': { en: 'Qing-Ming Water Repentance', img: 'event-qingming.jpg', fit: true },
+  'bathing-2027': { en: 'Buddha Bathing Service', img: 'event-bathing.jpg' },
+  'ulkamukha-2027': { en: 'Yankou Dharma Service', img: 'event-yankou.jpg' },
+  'compassion-summer-2027': { en: 'Great Compassion Repentance', img: 'event-compassion-zh.jpg', imgEn: 'event-compassion-en.jpg', fit: true },
+  'sangha-2027': { en: 'Sangha Offering', img: 'event-sangha.jpg', fit: true },
+  'liang-2027': { en: 'Emperor Liang Repentance', img: 'event-liang.jpg', fit: true },
+  'compassion-autumn-2027': { en: 'Great Compassion Repentance', img: 'event-compassion-zh.jpg', imgEn: 'event-compassion-en.jpg', fit: true },
+  'medicine-2027': { en: 'Medicine Buddha Dharma Service', img: 'event-medicine.jpg' },
 };
 
 // 友善連結（首頁文本素材）
@@ -135,7 +136,7 @@ const history = {
 // ---------------- 中文 ----------------
 const zh = {
   site: { ...site, name: '佛光山三寶寺', society: 'American Buddhist Cultural Society', address: '1750 Van Ness Ave, San Francisco, CA 94109', hours: '週二至週日 10:00 – 16:00（週一休息）', desc: '佛光山三寶寺位於舊金山 Van Ness 大道，提供法會共修、佛學課程、社區關懷與義工服務。' },
-  ui: { register: '線上登記', registerShort: '法會登記', registerOnline: '線上登記', registering: '登記中', donate: '護寺捐款', calendar: '行事曆', nextService: '下一場法會', opensOn: d => `${Number(d.slice(5, 7))}/${Number(d.slice(8))} 開放登記`, byPhone: '請致電寺方登記', menu: '選單', mainNav: '主選單', skip: '跳到主要內容', visit: '參訪', contact: '聯絡', friends: '友善連結', date: '日期', event: '活動', older: '上一篇', newer: '下一篇', poster: '海報', close: '關閉', open: '線上登記', prev: '上一張', next: '下一張', save: '儲存星雲法語', signup: '報名', signupSoon: '報名連結即將提供', courseCount: n => `${n} 門課程`, newsInChinese: '' },
+  ui: { register: '線上登記', registerShort: '法會登記', give: '線上捐款', registerOnline: '線上登記', registering: '登記中', donate: '護寺捐款', calendar: '行事曆', nextService: '下一場法會', opensOn: d => `${Number(d.slice(5, 7))}/${Number(d.slice(8))} 開放登記`, byPhone: '請致電寺方登記', menu: '選單', mainNav: '主選單', skip: '跳到主要內容', visit: '參訪', contact: '聯絡', friends: '友善連結', date: '日期', event: '活動', older: '上一篇', newer: '下一篇', poster: '海報', close: '關閉', open: '線上登記', prev: '上一張', next: '下一張', save: '儲存星雲法語', signup: '報名', signupSoon: '報名連結即將提供', courseCount: n => `${n} 門課程`, newsInChinese: '' },
   eventInfo: Object.fromEntries(Object.entries(eventInfo).map(([k, v]) => [k, { img: v.img, fit: v.fit }])), eventFallbackImg: 'buddha-light.jpg',
   calendar, friends: friends.zh,
   nav: [
@@ -152,14 +153,14 @@ const zh = {
     hero: { img: 'facade-hero.jpg', pos: '50% 72%', alt: '三寶寺外觀', title: '佛光山三寶寺', sub: 'American Buddhist Cultural Society', cta1: { label: '近期法會', href: '/events/' }, cta2: { label: '參訪資訊', href: '/contact/' } },
     sections: [
       { kind: 'welcome', title: '三寶寺歡迎您', body: '佛光山三寶寺自 1987 年在舊金山弘法，1991 年於 Van Ness 大道落成。重建後的新道場於 2026 年元旦重新開放，設有大雄寶殿、禪堂、佛光書局、展覽空間與教室。\n\n秉承星雲大師「人間佛教」的理念，以文化弘揚佛法，以教育培養人才，以慈善福利社會，以共修淨化人心。', link: { label: '建寺緣起', href: '/about/' }, tiles: [
-        { label: '最新公告', href: '#notice', img: 'notice-buddha.png' },
-        { label: '近期法會', href: '/events/#upcoming', img: 'poster-amitabha.jpg', fit: true },
-        { label: '空間導覽', href: '/tour/', img: 'courtyard.jpg' },
-        { label: '人間報導', href: '/news/', img: 'lanterns-dining.jpg' },
-        { label: '課程講座', href: '/events/#classes', img: 'lecture.jpg' },
-        { label: '義工服務', href: '/volunteer/', img: 'opening-crowd.jpg' },
-        { label: '佛光會', href: 'https://sites.google.com/blia.org/blia-sf/home', img: 'sutra-copying.jpg' },
-        { label: '寺院行事曆', href: '/events/#calendar', img: 'rooftop-guanyin.jpg' },
+        { label: '最新公告', href: '#notice', img: 'tile-notice.jpg' },
+        { label: '近期法會', href: '/events/#upcoming', img: 'tile-services.jpg' },
+        { label: '空間導覽', href: '/tour/', img: 'tile-tour.jpg' },
+        { label: '人間報導', href: '/news/', img: 'tile-news.jpg' },
+        { label: '課程講座', href: '/events/#classes', img: 'tile-classes.jpg' },
+        { label: '義工服務', href: '/volunteer/', img: 'tile-volunteer.jpg' },
+        { label: '佛光會', href: 'https://sites.google.com/blia.org/blia-sf/home', img: 'tile-blia.jpg' },
+        { label: '寺院行事曆', href: '/events/#calendar', img: 'tile-calendar.jpg' },
       ] },
       { kind: 'notice', id: 'notice', title: '最新公告', bg: true, more: { label: '寺院行事曆', href: '/events/#calendar' }, posters: [
         { img: 'poster-toy-drive.jpg', alt: '舊金山消防局玩具捐贈活動，即日起至 12/13' },
@@ -176,7 +177,7 @@ const zh = {
       { kind: 'tour3d', title: '空間導覽', lede: '大雄寶殿、禪堂、庭園、書局與屋頂觀音。', src: '/tour3d/#preview', cta: '進入 3D 導覽', href: '/tour/' },
       { kind: 'band', img: 'master-seated.jpg', alt: '星雲大師', quote: '心中有佛，所見皆佛。', who: '佛光山開山祖師　星雲大師（1927–2023）', body: '一生推動「人間佛教」，以文化、教育、慈善、共修弘法利生。', link: { label: '認識星雲大師', href: '/founder/' } },
       { kind: 'scratch', title: '刮一刮，得一句法語', again: '再刮一張', hint: '刮開這裡', revealLabel: '直接顯示法語', link: { label: '星雲大師全集', href: 'https://books.masterhsingyun.org/article/articlelist' } },
-      { kind: 'cta', img: 'shrine-render.jpg', title: '法會登記', lede: '各場法會於法會前兩個月開放線上登記，可填寫芳名、功德項目並回報交易編號。', actions: [{ label: '線上登記', href: FORM_URL + '/' }] },
+      { kind: 'cta', img: 'shrine-render.jpg', title: '線上捐款', lede: '法會登記、建寺功德與一般捐款，護持道場，廣種福田。', actions: [{ label: '法會登記', href: '/donate/#register' }, { label: '建寺功德', href: '/donate/#building' }, { label: '一般捐款', href: '/donate/#general' }] },
       { kind: 'faq', title: '參訪資訊', lede: '第一次來？這些是常見問題。', items: [
         { q: '開放時間？', a: '週二至週日 10:00 – 16:00，週一休息。法會日依行事曆為準。', href: '/events/#calendar', link: '寺院行事曆' },
         { q: '地址與交通？', a: '1750 Van Ness Ave, San Francisco, CA 94109。', href: site.mapUrl, link: 'Google 地圖' },
@@ -251,6 +252,16 @@ const zh = {
       ] },
       { id: 'calendar', kind: 'calendar', title: '寺院行事曆', lede: '2026 – 2027 年全年活動。日期如有異動，以寺方公告為準。' },
     ] },
+    donate: { title: '線上捐款', lede: '法會登記、建寺功德、一般捐款，護持道場，廣種福田。', sections: [
+      { kind: 'give', items: [
+        { title: '法會登記', desc: '年度法會功德登記，線上填寫芳名並付款。', href: '#register', cta: '登記法會' },
+        { title: '建寺功德', desc: '護持新三寶寺所需的設備與物資。', href: '#building', cta: '了解詳情' },
+        { title: '一般捐款', desc: '透過 PayPal Giving Fund 隨喜護持道場。', href: '#general', cta: '前往捐款' },
+      ] },
+      { id: 'register', kind: 'events', title: '法會登記', lede: '法會前兩個月開放線上登記，法會結束後關閉。', more: { label: '開啟登記表', href: FORM_URL + '/' } },
+      { id: 'building', kind: 'split', title: '建寺功德', body: '新三寶寺第一期工程已經完成。誠邀您一同護持下列設備與物資：\n\n餐廳與廚房設備（炒鍋、冷凍櫃、煮湯鍋、烤箱、保溫櫃、爐台配備、電熱爐盤、製冰機、桌椅等）\n客房設備（洗衣機、烘衣機、其他客房用品）\n教室設備\n資訊設備\n其他公共區域用品\n\n有意護持者，請來電 (415) 776-6538 或來信 sanbao@ibps.org 與三寶寺聯繫。', img: 'shrine-hall.jpg', actions: [{ label: '來電聯繫', href: 'tel:+14157766538' }, { label: '來信聯繫', href: 'mailto:sanbao@ibps.org', style: 'btn-ghost' }, { label: '建寺功德抄經迴向', href: 'https://docs.google.com/forms/d/e/1FAIpQLSdDIl4ZjhSyIPgwt0dynDn2_yg2IEKCvZLPZhLPFydg13tAvg/viewform', style: 'btn-ghost' }] },
+      { id: 'general', kind: 'cta', img: 'buddha-light.jpg', title: '一般捐款', lede: '透過 PayPal Giving Fund 隨喜捐款，護持道場日常運作與弘法利生。收據由 PayPal Giving Fund 寄發。', actions: [{ label: 'PayPal 捐款', href: PAYPAL }] },
+    ] },
     tour: { title: '空間導覽', lede: '大雄寶殿、禪堂、庭園、天井、佛光書局、展覽空間與屋頂觀音。', tour3d: { src: '/tour3d/', title: '3D 空間導覽', howto: [['旋轉', '拖曳畫面，360° 環看整棟建築'], ['樓層', '點左上角的樓層，進入該層'], ['地點', '點地點拉近，查看介紹與照片；再點一下回到整層']] }, sections: [] },
     news: { title: '人間報導', lede: '慈善行動、社區關懷與道場紀實。', sections: [] },
     volunteer: { title: '義工服務', lede: '在服務中修福修慧、廣結善緣。歡迎依興趣加入。', sections: [
@@ -292,8 +303,8 @@ const zh = {
 // ---------------- English ----------------
 const en = {
   site: { ...site, name: 'Fo Guang Shan San Bao Temple', society: 'American Buddhist Cultural Society', address: '1750 Van Ness Ave, San Francisco, CA 94109', hours: 'Tue – Sun, 10 AM – 4 PM (closed Mon)', desc: 'Fo Guang Shan San Bao Temple on Van Ness Avenue, San Francisco: Dharma services, classes, community care and volunteering.' },
-  ui: { register: 'Register', registerShort: 'Register', registerOnline: 'Register online', registering: 'Open', donate: 'Donate', calendar: 'Calendar', nextService: 'Next service', opensOn: d => `Registration opens ${new Date(d + 'T12:00').toLocaleString('en-US', { month: 'short', day: 'numeric' })}`, byPhone: 'Register by phone', menu: 'Menu', mainNav: 'Main', skip: 'Skip to content', visit: 'Visit', contact: 'Contact', friends: 'Related sites', date: 'Date', event: 'Event', older: 'Older', newer: 'Newer', poster: 'Poster', close: 'Close', open: 'Register online', prev: 'Previous', next: 'Next', save: 'Save this saying', signup: 'Sign up', signupSoon: 'Sign-up link coming soon', courseCount: n => `${n} class${n > 1 ? 'es' : ''}`, newsInChinese: 'Stories are published in Chinese.' },
-  eventInfo, eventFallbackImg: 'buddha-light.jpg',
+  ui: { register: 'Register', registerShort: 'Register', give: 'Donate', registerOnline: 'Register online', registering: 'Open', donate: 'Donate', calendar: 'Calendar', nextService: 'Next service', opensOn: d => `Registration opens ${new Date(d + 'T12:00').toLocaleString('en-US', { month: 'short', day: 'numeric' })}`, byPhone: 'Register by phone', menu: 'Menu', mainNav: 'Main', skip: 'Skip to content', visit: 'Visit', contact: 'Contact', friends: 'Related sites', date: 'Date', event: 'Event', older: 'Older', newer: 'Newer', poster: 'Poster', close: 'Close', open: 'Register online', prev: 'Previous', next: 'Next', save: 'Save this saying', signup: 'Sign up', signupSoon: 'Sign-up link coming soon', courseCount: n => `${n} class${n > 1 ? 'es' : ''}`, newsInChinese: 'Stories are published in Chinese.' },
+  eventInfo: Object.fromEntries(Object.entries(eventInfo).map(([k, v]) => [k, { ...v, img: v.imgEn || v.img }])), eventFallbackImg: 'buddha-light.jpg',
   calendar, friends: friends.en,
   nav: [
     { label: 'Fo Guang Shan', href: 'https://www.fgs.org.tw/en/' },
@@ -309,14 +320,14 @@ const en = {
     hero: { img: 'facade-hero.jpg', pos: '50% 72%', alt: 'Fo Guang Shan San Bao Temple facade', title: ['Fo Guang Shan San Bao Temple', 'American Buddhist Cultural Society'], small: true, sub: '', cta1: { label: 'Upcoming services', href: '/events/' }, cta2: { label: 'Plan a visit', href: '/contact/' } },
     sections: [
       { kind: 'welcome', title: 'Welcome', body: 'San Bao Temple has served San Francisco since 1987 and has stood on Van Ness Avenue since 1991. Rebuilt from the ground up, the new temple reopened on New Year\'s Day 2026 with a main shrine, meditation hall, bookstore, exhibition space and classrooms.\n\nFollowing Venerable Master Hsing Yun\'s Humanistic Buddhism, we share the Dharma through culture, education, charity and practice together.', link: { label: 'Our history', href: '/about/' }, tiles: [
-        { label: 'Announcements', href: '#notice', img: 'notice-buddha.png' },
-        { label: 'Services', href: '/events/#upcoming', img: 'poster-amitabha.jpg', fit: true },
-        { label: 'Temple tour', href: '/tour/', img: 'courtyard.jpg' },
-        { label: 'News', href: '/news/', img: 'lanterns-dining.jpg' },
-        { label: 'Classes', href: '/events/#classes', img: 'lecture.jpg' },
-        { label: 'Volunteer', href: '/volunteer/', img: 'opening-crowd.jpg' },
-        { label: 'BLIA', href: 'https://sites.google.com/blia.org/blia-sf/home', img: 'sutra-copying.jpg' },
-        { label: 'Calendar', href: '/events/#calendar', img: 'rooftop-guanyin.jpg' },
+        { label: 'Announcements', href: '#notice', img: 'tile-notice.jpg' },
+        { label: 'Services', href: '/events/#upcoming', img: 'tile-services.jpg' },
+        { label: 'Temple tour', href: '/tour/', img: 'tile-tour.jpg' },
+        { label: 'News', href: '/news/', img: 'tile-news.jpg' },
+        { label: 'Classes', href: '/events/#classes', img: 'tile-classes.jpg' },
+        { label: 'Volunteer', href: '/volunteer/', img: 'tile-volunteer.jpg' },
+        { label: 'BLIA', href: 'https://sites.google.com/blia.org/blia-sf/home', img: 'tile-blia.jpg' },
+        { label: 'Calendar', href: '/events/#calendar', img: 'tile-calendar.jpg' },
       ] },
       { kind: 'notice', id: 'notice', title: 'Announcements', bg: true, more: { label: 'Temple calendar', href: '/events/#calendar' }, posters: [
         { img: 'poster-toy-drive.jpg', alt: 'San Francisco Firefighters Toy Drive, through Dec 13' },
@@ -333,7 +344,7 @@ const en = {
       { kind: 'tour3d', title: 'Temple tour', lede: 'Shrine hall, meditation hall, courtyard, bookstore and the rooftop Guanyin.', src: '/tour3d/#en&preview', cta: 'Explore in 3D', href: '/tour/' },
       { kind: 'band', img: 'master-seated.jpg', alt: 'Venerable Master Hsing Yun', quote: 'When the Buddha is in your heart, everything you see is the Buddha.', who: 'Venerable Master Hsing Yun · 1927–2023', link: { label: 'About the founder', href: '/founder/' } },
       { kind: 'scratch', title: 'Scratch for a saying', again: 'Another one', hint: 'Scratch here', revealLabel: 'Show the saying', link: { label: 'Complete Works of Master Hsing Yun', href: 'https://books.masterhsingyun.org/article/articlelist' } },
-      { kind: 'cta', img: 'shrine-render.jpg', title: 'Register for a service', lede: 'Online registration opens two months before each Dharma service.', actions: [{ label: 'Register online', href: FORM_URL + '/' }] },
+      { kind: 'cta', img: 'shrine-render.jpg', title: 'Give online', lede: 'Register for a Dharma service, support the temple building, or make a general donation.', actions: [{ label: 'Service registration', href: '/donate/#register' }, { label: 'Temple building', href: '/donate/#building' }, { label: 'General donation', href: '/donate/#general' }] },
       { kind: 'faq', title: 'Plan a visit', lede: 'First time here? Start with these.', items: [
         { q: 'When is the temple open?', a: 'Tuesday – Sunday, 10 AM – 4 PM. Closed Mondays. Service days follow the calendar.', href: '/events/#calendar', link: 'Temple calendar' },
         { q: 'Where is it?', a: '1750 Van Ness Ave, San Francisco, CA 94109.', href: site.mapUrl, link: 'Google Maps' },
@@ -407,6 +418,16 @@ const en = {
         { title: 'Toy & supplies drive', desc: 'Five years of Christmas toy drives with the SF Fire Department.', img: 'news/2025-12-18-1/1.jpg' },
       ] },
       { id: 'calendar', kind: 'calendar', title: 'Temple calendar', lede: 'Events for 2026 – 2027. Dates may change; please check the latest announcements.' },
+    ] },
+    donate: { title: 'Donate', lede: 'Register for a Dharma service, support the temple building, or make a general donation.', sections: [
+      { kind: 'give', items: [
+        { title: 'Service registration', desc: 'Register names and offerings for an annual Dharma service, and pay online.', href: '#register', cta: 'Register' },
+        { title: 'Temple building', desc: 'Help furnish the new San Bao Temple with equipment and supplies.', href: '#building', cta: 'Learn more' },
+        { title: 'General donation', desc: 'Give any amount through PayPal Giving Fund.', href: '#general', cta: 'Donate' },
+      ] },
+      { id: 'register', kind: 'events', title: 'Service registration', lede: 'Registration opens two months before each service and closes when it ends.', more: { label: 'Open the form', href: FORM_URL + '/' } },
+      { id: 'building', kind: 'split', title: 'Temple building', body: 'Phase 1 of the new San Bao Temple is complete. We warmly invite you to help with the following equipment and supplies:\n\nDining hall and kitchen equipment (woks, freezers, soup pots, ovens, warming cabinets, stove setups, electric hot plates, ice makers, tables and chairs)\nGuest room equipment (washers, dryers and other guest room items)\nClassroom equipment\nIT equipment\nOther common-area materials\n\nIf you would like to help, please call (415) 776-6538 or email sanbao@ibps.org.', img: 'shrine-hall.jpg', actions: [{ label: 'Call us', href: 'tel:+14157766538' }, { label: 'Email us', href: 'mailto:sanbao@ibps.org', style: 'btn-ghost' }] },
+      { id: 'general', kind: 'cta', img: 'buddha-light.jpg', title: 'General donation', lede: 'Give any amount through PayPal Giving Fund to support the temple and its work. PayPal Giving Fund sends the receipt.', actions: [{ label: 'Donate with PayPal', href: PAYPAL }] },
     ] },
     tour: { title: 'Temple tour', lede: 'Shrine hall, meditation hall, courtyard, light well, bookstore, exhibition space and the rooftop Guanyin.', tour3d: { src: '/tour3d/#en', title: '3D Tour', howto: [['Rotate', 'Drag to view the building in 360°'], ['Floors', 'Tap a floor at the top left to enter it'], ['Locations', 'Tap a location to zoom in and see photos and details; tap again to return to the floor']] }, sections: [] },
     news: { title: 'News', lede: 'Charity, community care and temple life.', sections: [] },

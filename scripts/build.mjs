@@ -107,6 +107,8 @@ const R = {
   fteaser: (s, c, lang) => `<div class="fteaser reveal"><div class="ft-bg" style="--bg:url('/img/${esc(s.bg)}')"></div><figure class="fh-photo ft-photo"><span class="disc" aria-hidden="true"></span>${img(s.img, s.alt)}</figure><h2 class="fh-title ft-title"><span class="small">${esc(s.small)}</span><span class="big">${esc(s.name)}</span></h2><div class="ft-text"><blockquote>${esc(s.quote)}</blockquote><div class="ft-years">${esc(s.years)}</div>${s.body ? `<p>${esc(s.body)}</p>` : ''}<a class="btn btn-ink ft-go" href="${href(lang, s.link.href)}">${esc(s.link.label)} ${arrow}</a></div></div>`,
   // big call-to-action band (like Hsi Lai's 贊助我們)
   cta: (s, c, lang) => `<div class="cta-band reveal">${img(s.img, '')}<div class="inner"><h2 class="h2">${esc(s.title)}</h2>${s.lede ? `<p>${esc(s.lede)}</p>` : ''}<div class="actions">${s.actions.map(a => `<a class="btn ${a.style || 'btn-light'}" href="${href(lang, a.href)}"${ext(a.href)}>${esc(a.label)} ${arrow}</a>`).join('')}</div></div></div>`,
+  // 線上捐款: three ways to give, each jumping to its section
+  give: (s, c, lang) => `<div class="give">${s.items.map(i => `<a class="give-card reveal" href="${href(lang, i.href)}"${ext(i.href)}><span class="t">${esc(i.title)}</span><span class="d">${esc(i.desc)}</span><span class="link">${esc(i.cta)} →</span></a>`).join('')}</div>`,
   links: (s, c, lang) => `<div class="linkgrid">${s.items.map(i => `<div class="reveal"><div class="t">${esc(i.title)}</div><div class="ls">${i.links.map(l => `<a class="link" href="${l.href}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div></div>`).join('')}</div>`,
 };
 
@@ -153,15 +155,15 @@ function navHTML(c, lang, path) {
   return `<nav class="nav${path === '/' ? ' over' : ''}" id="nav" aria-label="${esc(c.ui.mainNav)}">
   <a class="brand" href="${href(lang, '/')}"><img src="/img/logo.png" alt="${esc(c.site.name)}" width="180" height="39"></a>
   <ul class="nav-links">${items}</ul>
-  <div class="nav-tools"><a class="lang" href="${href(lang, '/events/#calendar')}">${esc(c.ui.calendar)}</a><a class="lang" href="${switchTo}" hreflang="${lang === 'en' ? 'zh-Hant' : 'en'}">${lang === 'en' ? '中文' : 'EN'}</a><a class="btn btn-ink btn-sm" href="${FORM_URL}/">${esc(c.ui.registerShort)}</a>
+  <div class="nav-tools"><a class="lang" href="${href(lang, '/events/#calendar')}">${esc(c.ui.calendar)}</a><a class="lang lang-switch" href="${switchTo}" hreflang="${lang === 'en' ? 'zh-Hant' : 'en'}" lang="${lang === 'en' ? 'zh-Hant' : 'en'}">${lang === 'en' ? '中文' : 'EN'}</a><a class="btn btn-ink btn-sm" href="${href(lang, '/donate/')}">${esc(c.ui.give)}</a>
   <button class="menu-btn" id="menu-btn" aria-label="${esc(c.ui.menu)}" aria-expanded="false" aria-controls="sheet"><span></span></button></div>
 </nav>
-<div class="sheet" id="sheet"><ul>${sheet}</ul><div class="actions"><a class="btn btn-ink" href="${FORM_URL}/">${esc(c.ui.registerShort)} ${arrow}</a><a class="btn btn-ghost" href="${switchTo}">${lang === 'en' ? '中文' : 'English'}</a></div></div>`;
+<div class="sheet" id="sheet"><ul>${sheet}</ul><div class="actions"><a class="btn btn-ink" href="${href(lang, '/donate/')}">${esc(c.ui.give)} ${arrow}</a><a class="btn btn-ghost" href="${switchTo}">${lang === 'en' ? '中文' : 'English'}</a></div></div>`;
 }
 
 function footerHTML(c, lang) {
   const s = c.site;
-  return `<section class="foot-cta"><h2 class="h2 reveal">${esc(c.footer.cta)}</h2><div class="actions reveal"><a class="btn btn-ink" href="${href(lang, '/contact/')}">${esc(c.footer.visit)} ${arrow}</a><a class="btn btn-gold" href="${FORM_URL}/">${esc(c.ui.registerShort)} ${arrow}</a></div></section>
+  return `<section class="foot-cta"><h2 class="h2 reveal">${esc(c.footer.cta)}</h2><div class="actions reveal"><a class="btn btn-ink" href="${href(lang, '/contact/')}">${esc(c.footer.visit)} ${arrow}</a><a class="btn btn-gold" href="${href(lang, '/donate/')}">${esc(c.ui.give)} ${arrow}</a></div></section>
 <footer class="site"><div class="wrap"><div class="top">
   <div><img class="logo" src="/img/logo.png" alt="${esc(s.name)}"><p style="margin:0">${esc(s.society)}</p><div class="social">${s.social.map(x => `<a href="${x.href}" target="_blank" rel="noopener" aria-label="${x.label}">${ICONS[x.label]}</a>`).join('')}</div></div>
   <div><h4>${esc(c.ui.visit)}</h4><ul><li><a href="${s.mapUrl}" target="_blank" rel="noopener">${esc(s.address)}</a></li><li>${esc(s.hours)}</li></ul></div>

@@ -743,3 +743,29 @@ html[lang=en] .nav-links a,html[lang=en] .nav-links button.top{padding:8px 10px;
   .slides{aspect-ratio:1/1}
   .slide img{max-height:calc(100% - 100px);margin-bottom:72px}
 }
+
+/* 12/3: language switch stays visible in the mobile header */
+@media (max-width:1120px){.nav-tools .lang-switch{display:inline-flex;padding:8px 8px;font-weight:500}}
+@media (max-width:380px){.nav-tools .lang-switch{padding:8px 4px;font-size:14px}.nav .btn-ink{padding:0 12px}}
+
+/* 12/3: 年度法會 on phones — one full card at a time (no clipped neighbour), arrows + dots */
+.rail-ctl{display:none}
+@media (max-width:640px){
+  .rail{grid-auto-columns:100%;gap:16px;scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .rail-ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px}
+  .rail-ctl>button{width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;line-height:1}
+  .rail-ctl>button:disabled{opacity:.35}
+  .rail-dots{display:flex;gap:8px}
+  .rail-dots button{width:8px;height:8px;padding:0;border-radius:999px;border:0;background:rgba(30,26,21,.22)}
+  .rail-dots button[aria-current=true]{background:#C5A059;width:22px}
+}
+
+/* 線上捐款: three ways to give */
+.give{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.give-card{display:flex;flex-direction:column;gap:10px;padding:28px 26px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+.give-card:hover{border-color:#C5A059;transform:translateY(-2px)}
+.give-card .t{font-family:var(--serif);font-size:24px;color:var(--ink)}
+.give-card .d{color:var(--ink-2);font-size:15px;line-height:1.6;flex:1}
+.give-card .link{color:var(--night);font-weight:500}
+@media (max-width:760px){.give{grid-template-columns:1fr}}

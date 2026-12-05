@@ -129,4 +129,23 @@
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
   document.querySelectorAll('[data-close]').forEach(el => { if (el.dataset.close < today) el.remove(); });
   document.querySelectorAll('[data-open]').forEach(el => { if (el.dataset.open > today) el.querySelector('.reg')?.remove(); });
+
+  // 年度法會 on phones: one full card at a time, with arrows and dots like 最新公告.
+  document.querySelectorAll('.rail').forEach(rail => {
+    const cards = [...rail.children];
+    if (cards.length < 2) return;
+    const en = document.documentElement.lang === 'en';
+    const ctl = document.createElement('div'); ctl.className = 'rail-ctl';
+    ctl.innerHTML = `<button type="button" class="rail-prev" aria-label="${en ? 'Previous' : '上一張'}">‹</button><div class="rail-dots">${cards.map((_, k) => `<button type="button" aria-label="${k + 1}"></button>`).join('')}</div><button type="button" class="rail-next" aria-label="${en ? 'Next' : '下一張'}">›</button>`;
+    rail.after(ctl);
+    const dots = [...ctl.querySelectorAll('.rail-dots button')];
+    const at = () => Math.round(rail.scrollLeft / Math.max(1, cards[0].offsetWidth + parseFloat(getComputedStyle(rail).columnGap || 0)));
+    const go = n => { const k = Math.max(0, Math.min(cards.length - 1, n)); rail.scrollTo({ left: cards[k].offsetLeft - cards[0].offsetLeft, behavior: reduced ? 'auto' : 'smooth' }); };
+    const mark = () => { const k = at(); dots.forEach((d, i) => d.setAttribute('aria-current', String(i === k))); ctl.querySelector('.rail-prev').disabled = k === 0; ctl.querySelector('.rail-next').disabled = k === cards.length - 1; };
+    ctl.querySelector('.rail-prev').onclick = () => go(at() - 1);
+    ctl.querySelector('.rail-next').onclick = () => go(at() + 1);
+    dots.forEach((d, k) => d.onclick = () => go(k));
+    rail.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
+    mark();
+  });
 })();
