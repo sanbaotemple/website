@@ -63,7 +63,8 @@ export const FORMS = {
       { key: 'small', label: '超薦小牌', price: 3000, kind: 'tablet', deceased: 1, living: 4, note: '每支 1 位亡者、最多 4 位陽上' },
       { key: 'tablet', label: '隨喜牌位', price: null, kind: 'tablet', deceased: 1, living: 2, note: '每支 1 位亡者、最多 2 位陽上，功德金隨喜' },
       { key: 'vow', label: '四十八大願', price: 10000, kind: 'vow', note: '每願一位功德芳名' },
-      { key: 'offer', label: '供齋花果', price: null, kind: 'offer', parts: ['供齋', '花果'], note: '供齋、花果，功德金隨喜' }
+      { key: 'offer', label: '供齋花果', price: null, kind: 'offer', parts: ['供齋', '花果'], note: '供齋、花果，功德金隨喜' },
+      { key: 'peach', label: '壽桃', price: null, kind: 'offer', parts: ['壽桃'], note: '壽桃，功德金隨喜' }
     ]
   },
   // 2027 護法委員（以一年為期）：每月金額不得低於該級別最低額；一次繳全年＝每月金額 × 12
