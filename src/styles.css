@@ -769,3 +769,5 @@ html[lang=en] .nav-links a,html[lang=en] .nav-links button.top{padding:8px 10px;
 .give-card .d{color:var(--ink-2);font-size:15px;line-height:1.6;flex:1}
 .give-card .link{color:var(--night);font-weight:500}
 @media (max-width:760px){.give{grid-template-columns:1fr}}
+.split .media.wide{aspect-ratio:2528/1076}
+.split:has(.media.wide){grid-template-columns:1fr;gap:40px}
