@@ -771,3 +771,4 @@ html[lang=en] .nav-links a,html[lang=en] .nav-links button.top{padding:8px 10px;
 @media (max-width:760px){.give{grid-template-columns:1fr}}
 .split .media.wide{aspect-ratio:2528/1076}
 .split:has(.media.wide){grid-template-columns:1fr;gap:40px}
+.split .media.wide img{object-position:center 8%}
