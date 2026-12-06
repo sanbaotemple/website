@@ -177,7 +177,7 @@ const zh = {
       { kind: 'tour3d', title: '空間導覽', lede: '大雄寶殿、禪堂、庭園、書局與屋頂觀音。', src: '/tour3d/#preview', cta: '進入 3D 導覽', href: '/tour/' },
       { kind: 'band', img: 'master-seated.jpg', alt: '星雲大師', quote: '心中有佛，所見皆佛。', who: '佛光山開山祖師　星雲大師（1927–2023）', body: '一生推動「人間佛教」，以文化、教育、慈善、共修弘法利生。', link: { label: '認識星雲大師', href: '/founder/' } },
       { kind: 'scratch', title: '刮一刮，得一句法語', again: '再刮一張', hint: '刮開這裡', revealLabel: '直接顯示法語', link: { label: '星雲大師全集', href: 'https://books.masterhsingyun.org/article/articlelist' } },
-      { kind: 'cta', img: 'shrine-render.jpg', title: '線上捐款', lede: '法會登記、建寺功德與一般捐款，護持道場，廣種福田。', actions: [{ label: '法會登記', href: '/donate/#register' }, { label: '建寺功德', href: '/donate/#building' }, { label: '一般捐款', href: '/donate/#general' }] },
+      { kind: 'cta', img: 'shrine-render.jpg', title: '線上捐款', lede: '法會登記、建寺功德與一般捐款，護持道場，廣種福田。', actions: [{ label: '前往捐款', href: '/donate/' }] },
       { kind: 'faq', title: '參訪資訊', lede: '第一次來？這些是常見問題。', items: [
         { q: '開放時間？', a: '週二至週日 10:00 – 16:00，週一休息。法會日依行事曆為準。', href: '/events/#calendar', link: '寺院行事曆' },
         { q: '地址與交通？', a: '1750 Van Ness Ave, San Francisco, CA 94109。', href: site.mapUrl, link: 'Google 地圖' },
@@ -344,7 +344,7 @@ const en = {
       { kind: 'tour3d', title: 'Temple tour', lede: 'Shrine hall, meditation hall, courtyard, bookstore and the rooftop Guanyin.', src: '/tour3d/#en&preview', cta: 'Explore in 3D', href: '/tour/' },
       { kind: 'band', img: 'master-seated.jpg', alt: 'Venerable Master Hsing Yun', quote: 'When the Buddha is in your heart, everything you see is the Buddha.', who: 'Venerable Master Hsing Yun · 1927–2023', link: { label: 'About the founder', href: '/founder/' } },
       { kind: 'scratch', title: 'Scratch for a saying', again: 'Another one', hint: 'Scratch here', revealLabel: 'Show the saying', link: { label: 'Complete Works of Master Hsing Yun', href: 'https://books.masterhsingyun.org/article/articlelist' } },
-      { kind: 'cta', img: 'shrine-render.jpg', title: 'Give online', lede: 'Register for a Dharma service, support the temple building, or make a general donation.', actions: [{ label: 'Service registration', href: '/donate/#register' }, { label: 'Temple building', href: '/donate/#building' }, { label: 'General donation', href: '/donate/#general' }] },
+      { kind: 'cta', img: 'shrine-render.jpg', title: 'Give online', lede: 'Register for a Dharma service, support the temple building, or make a general donation.', actions: [{ label: 'Give now', href: '/donate/' }] },
       { kind: 'faq', title: 'Plan a visit', lede: 'First time here? Start with these.', items: [
         { q: 'When is the temple open?', a: 'Tuesday – Sunday, 10 AM – 4 PM. Closed Mondays. Service days follow the calendar.', href: '/events/#calendar', link: 'Temple calendar' },
         { q: 'Where is it?', a: '1750 Van Ness Ave, San Francisco, CA 94109.', href: site.mapUrl, link: 'Google Maps' },
