@@ -774,3 +774,4 @@ html[lang=en] .nav-links a,html[lang=en] .nav-links button.top{padding:8px 10px;
 .tour-preview{--h:clamp(380px,52vw,600px);--cut:calc(var(--h)*.24);overflow:hidden;height:calc(var(--h) - var(--cut) + 40px);-webkit-mask-image:none;mask-image:none}
 .tour-preview iframe{position:absolute;left:0;top:calc(-1*var(--cut));height:var(--h);-webkit-mask-image:linear-gradient(#000 80%,transparent 96%);mask-image:linear-gradient(#000 80%,transparent 96%)}
 .tour-preview .btn{bottom:4px}
+.split .media.wide img{object-position:center 8%}
